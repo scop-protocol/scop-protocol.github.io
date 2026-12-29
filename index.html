@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCOP — Sovereign Capability &amp; Session Handshake Protocol (Draft Standard v1.0)</title>
+  <meta
+    name="description"
+    content="SCOP (Sovereign Capability &amp; Session Handshake Protocol) is an open, decentralized draft standard replacing central directories and broad OAuth grants with self-sovereign WebID discovery, Solid Pod policies, physical safety interlocks, and DPoP-bound capability sessions."
+  />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://scop-protocol.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SCOP Protocol" />
+  <meta property="og:title" content="SCOP — One Identity. Your Rules. Zero Central Middlemen." />
+  <meta
+    property="og:description"
+    content="Direct, self-sovereign capability handshakes powered by your WebID and W3C Solid Pod—with fail-closed physical safety interlocks, DPoP proof-of-possession, and zero-trace guest roaming."
+  />
+  <meta property="og:url" content="https://scop-protocol.github.io/" />
+  <meta property="og:image" content="https://scop-protocol.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SCOP Draft Standard v1.0 — Hexagonal shield intersecting three capability rings" />
+
+  <!-- Twitter / X Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SCOP — Sovereign Capability &amp; Session Handshake Protocol" />
+  <meta
+    name="twitter:description"
+    content="Replace all-or-nothing OAuth grants and central lookup registries with self-sovereign WebID discovery, Solid Pod policies, and DPoP-bound capability sessions."
+  />
+  <meta name="twitter:image" content="https://scop-protocol.github.io/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="SCOP Draft Standard v1.0 — One Identity. Your Rules. Zero Central Middlemen." />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+       1. Top Navigation Bar
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="#" id="nav-brand-link" aria-label="SCOP Protocol Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-shield-stroke" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22D3EE" />
+              <stop offset="52%" stop-color="#10B981" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#111827" stroke="url(#nav-shield-stroke)" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="32" cy="25.5" r="10.2" fill="#22D3EE" fill-opacity="0.1" stroke="#22D3EE" stroke-width="2.3" />
+          <circle cx="25.8" cy="36.5" r="10.2" fill="#F59E0B" fill-opacity="0.1" stroke="#F59E0B" stroke-width="2.3" />
+          <circle cx="38.2" cy="36.5" r="10.2" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-width="2.3" />
+          <circle cx="32" cy="32.8" r="2.9" fill="#F8FAFC" />
+        </svg>
+        <span class="brand-wordmark">SCOP</span>
+        <span class="brand-version">v1.0</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li><a href="#why-scop" id="nav-link-why">Why SCOP</a></li>
+          <li><a href="#how-it-works" id="nav-link-how">How It Works</a></li>
+          <li><a href="#simulator" id="nav-link-simulator">Simulator</a></li>
+          <li><a href="#use-cases" id="nav-link-use-cases">Use Cases</a></li>
+          <li><a href="#security" id="nav-link-security">Security</a></li>
+          <li><a href="#spec" id="nav-link-spec">Spec</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          class="btn btn-primary btn-sm"
+          id="nav-cta-github"
+          href="https://github.com/scop-protocol/scop-spec"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub Spec</span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. Hero Section
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <div class="spec-badge" role="note" aria-label="Specification status: Draft Standard version 1.0">
+            <span>Draft Standard · v1.0</span>
+            <span class="spec-badge-sep" aria-hidden="true">/</span>
+            <span class="spec-badge-sub">w3id.org/scop/ns#</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">
+            One Identity. Your Rules.<br />Zero Central Middlemen.
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>SCOP</strong> (<em>Sovereign Capability &amp; Session Handshake Protocol</em>) replaces all-or-nothing OAuth grants and central lookup registries with direct, self-sovereign capability handshakes powered by your <strong>WebID</strong> and <strong>W3C Solid Pod</strong>. Every AI agent call, media stream, and borrowed-device login adapts dynamically to who is asking, what you are doing, and physical hardware safety.
+          </p>
+
+          <div class="hero-ctas">
+            <a
+              class="btn btn-primary btn-lg"
+              id="hero-cta-spec"
+              href="https://github.com/scop-protocol/scop-spec"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Read the Spec</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" id="hero-cta-simulator" href="#simulator">
+              <span>Try the Handshake</span>
+            </a>
+          </div>
+
+          <ul class="hero-pills" aria-label="Core SCOP architectural guarantees">
+            <li class="hero-pill">
+              <span class="pill-marker pill-marker-cyan" aria-hidden="true"></span>
+              <span>Zero Central Registry</span>
+            </li>
+            <li class="hero-pill">
+              <span class="pill-marker pill-marker-amber" aria-hidden="true"></span>
+              <span>Context-Aware Safety</span>
+            </li>
+            <li class="hero-pill">
+              <span class="pill-marker pill-marker-emerald" aria-hidden="true"></span>
+              <span>Zero-Trace Roaming</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Architectural Snapshot Panel -->
+        <aside class="hero-panel" aria-label="Live capability intersection snapshot">
+          <div class="hero-panel-bar">
+            <span>POST https://gk.sergio.example/scop/access</span>
+            <span class="hero-panel-status">200 granted_scoped</span>
+          </div>
+          <div class="hero-panel-body">
+            <div class="algebra-strip">
+              <div class="algebra-row">
+                <span class="algebra-label">WHO &amp; WHEN <span class="mono" style="color:var(--text-muted);font-weight:400;">Pod Policy</span></span>
+                <span class="algebra-val tag-cyan">InnerCircle · Available</span>
+              </div>
+              <div class="algebra-row">
+                <span class="algebra-label">WHERE &amp; SAFETY <span class="mono" style="color:var(--text-muted);font-weight:400;">Telemetry</span></span>
+                <span class="algebra-val tag-amber">vehicle · driving</span>
+              </div>
+              <div class="algebra-row">
+                <span class="algebra-label">HOW <span class="mono" style="color:var(--text-muted);font-weight:400;">Intersected Grant</span></span>
+                <span class="algebra-val tag-emerald">webrtc-audio · DPoP</span>
+              </div>
+            </div>
+            <pre class="hero-mini-code"><code><span class="tok-punct">{</span>
+  <span class="tok-key">"status"</span><span class="tok-punct">:</span> <span class="tok-str">"granted_scoped"</span><span class="tok-punct">,</span>
+  <span class="tok-key">"matched_tier"</span><span class="tok-punct">:</span> <span class="tok-str">"InnerCircle"</span><span class="tok-punct">,</span>
+  <span class="tok-key">"policy_epoch"</span><span class="tok-punct">:</span> <span class="tok-num">42</span><span class="tok-punct">,</span> <span class="tok-key">"expires_in"</span><span class="tok-punct">:</span> <span class="tok-num">300</span><span class="tok-punct">,</span>
+  <span class="tok-key">"renegotiate_uri"</span><span class="tok-punct">:</span> <span class="tok-str">"https://gk.sergio.example/scop/access"</span><span class="tok-punct">,</span>
+  <span class="tok-key">"endpoints"</span><span class="tok-punct">: [{</span>
+    <span class="tok-key">"protocol"</span><span class="tok-punct">:</span> <span class="tok-str">"webrtc-audio"</span><span class="tok-punct">,</span>
+    <span class="tok-key">"uri"</span><span class="tok-punct">:</span> <span class="tok-str">"https://gk.sergio.example/rtc/audio"</span><span class="tok-punct">,</span>
+    <span class="tok-key">"constraints"</span><span class="tok-punct">:</span> <span class="tok-str">"Video suppressed by automotive motion safety interlock."</span>
+  <span class="tok-punct">}]</span>
+<span class="tok-punct">}</span></code></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Why SCOP Is Needed (Problem vs. Solution)
+         ==================================================================== -->
+    <section class="section section-alt" id="why-scop" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Problem vs. Solution</div>
+          <h2 class="section-title" id="why-heading">Why Autonomous Agents &amp; Devices Need a Sovereign Handshake</h2>
+          <p class="section-lead">
+            Today’s web forces a false choice between centralized broker platforms that mediate your identity and static OAuth bearer tokens that hand AI agents unchecked access to your digital life.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <!-- Legacy Model Card -->
+          <article class="compare-card" aria-labelledby="compare-legacy-title">
+            <div class="compare-header">
+              <h3 class="compare-title" id="compare-legacy-title">Legacy Silos &amp; AI Over-Sharing</h3>
+              <span class="compare-kicker tag-rose">Fragile Status Quo</span>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-legacy" aria-hidden="true">×</span>
+                <div>
+                  <strong>Broad, Long-Lived Bearer Keys</strong>
+                  <span>Static OAuth scopes grant full calendar, inbox, or tool access for weeks—and stolen bearer tokens replay from any host without cryptographic sender proof.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-legacy" aria-hidden="true">×</span>
+                <div>
+                  <strong>Central Directories &amp; Lookup Brokers</strong>
+                  <span>Discovery depends on proprietary handle registries, phone-number brokers, or intermediary tokens that create honeypots and vendor lock-in.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-legacy" aria-hidden="true">×</span>
+                <div>
+                  <strong>Duplicate Accounts &amp; Presence Leaks</strong>
+                  <span>Every social platform demands a separate profile copy, while public endpoints leak whether you are driving, working, or offline to unauthenticated scrapers.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-legacy" aria-hidden="true">×</span>
+                <div>
+                  <strong>Context-Blind Execution &amp; Residual Credentials</strong>
+                  <span>Video calls interrupt high-speed driving, prompt-injected intents escalate agent actions, and signing into a borrowed device leaves persistent session cookies behind.</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- The SCOP Model Card -->
+          <article class="compare-card compare-card-scop" aria-labelledby="compare-scop-title">
+            <div class="compare-header">
+              <h3 class="compare-title" id="compare-scop-title">The SCOP Model</h3>
+              <span class="compare-kicker tag-emerald">Self-Sovereign v1.0</span>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Direct Self-Sovereign WebID Discovery</strong>
+                  <span>Callers resolve your Gatekeeper directly over HTTPS via your WebID RDF (<code class="inline-code">scop:gatekeeper</code>) or single-tenant <code class="inline-code">/.well-known/scop</code>—zero central registries.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Short-Lived DPoP-Bound Capability Tokens</strong>
+                  <span>Every endpoint receives a dedicated <code class="inline-code">scop-session+jwt</code> (<code class="inline-code">expires_in: 300</code>) cryptographically bound to the caller’s RFC 9449 DPoP key, exact <code class="inline-code">aud</code> URI, and <code class="inline-code">policy_epoch</code>.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Deterministic Tool Filtering &amp; Safety Precedence</strong>
+                  <span>MCP servers filter <code class="inline-code">tools/list</code> strictly to <code class="inline-code">permitted_tools</code>, physical vehicle sensors override even <code class="inline-code">InnerCircle</code> video, and <code class="inline-code">Unknown</code> probes see zero presence telemetry.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
+                <div>
+                  <strong>One Solid Pod Across Networks &amp; Guest Hardware</strong>
+                  <span>Isolated persona projections power social bridges without exposing Pod storage, while borrowed devices run from volatile RAM keys with a one-tap <code class="inline-code">DELETE</code> remote kill-switch.</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. The Three-Way Capability Intersection (Visual Diagram)
+         ==================================================================== -->
+    <section class="section" id="how-it-works" aria-labelledby="intersection-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Deterministic Capability Algebra</div>
+          <h2 class="section-title" id="intersection-heading">The Three-Way Capability Intersection</h2>
+          <p class="section-lead">
+            On every incoming handshake, the Principal’s Trusted Gatekeeper intersects three independent authority domains across a strict five-stage pipeline—ensuring neither high caller trust nor untrusted natural-language intent can bypass active mode filters or physical hardware safety.
+          </p>
+        </div>
+
+        <div class="intersection-showcase">
+          <div class="intersection-layout">
+            <!-- SVG Three-Ring + Hexagonal Gatekeeper Diagram -->
+            <div class="diagram-frame">
+              <svg
+                class="intersection-svg"
+                viewBox="0 0 460 410"
+                role="img"
+                aria-labelledby="svg-diagram-title svg-diagram-desc"
+              >
+                <title id="svg-diagram-title">SCOP Three-Way Capability Intersection Diagram</title>
+                <desc id="svg-diagram-desc">
+                  A hexagonal Gatekeeper boundary containing three intersecting rings: WHO and WHEN (Pod Policy in cyan), WHERE and SAFETY (Device Context in amber), and HOW (Caller Capabilities in emerald), converging at a central DPoP-bound Scoped Session Grant.
+                </desc>
+                <defs>
+                  <linearGradient id="diag-hex-border" x1="60" y1="30" x2="400" y2="380" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.65" />
+                    <stop offset="50%" stop-color="#10B981" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.65" />
+                  </linearGradient>
+                  <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Outer Hexagonal Gatekeeper Boundary -->
+                <polygon
+                  points="230,20 412,115 412,295 230,390 48,295 48,115"
+                  fill="#0B0F19"
+                  stroke="url(#diag-hex-border)"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="230,34 398,123 398,287 230,376 62,287 62,123"
+                  fill="none"
+                  stroke="#1E293B"
+                  stroke-width="1"
+                  stroke-dasharray="4 4"
+                />
+
+                <!-- Ring 1: WHO & WHEN (Pod Policy — Top Cyan) -->
+                <circle
+                  cx="230"
+                  cy="154"
+                  r="96"
+                  fill="#22D3EE"
+                  fill-opacity="0.09"
+                  stroke="#22D3EE"
+                  stroke-width="2.4"
+                />
+
+                <!-- Ring 2: WHERE & SAFETY (Device Context — Bottom-Left Amber) -->
+                <circle
+                  cx="172"
+                  cy="248"
+                  r="96"
+                  fill="#F59E0B"
+                  fill-opacity="0.09"
+                  stroke="#F59E0B"
+                  stroke-width="2.4"
+                />
+
+                <!-- Ring 3: HOW (Caller Capabilities — Bottom-Right Emerald) -->
+                <circle
+                  cx="288"
+                  cy="248"
+                  r="96"
+                  fill="#10B981"
+                  fill-opacity="0.09"
+                  stroke="#10B981"
+                  stroke-width="2.4"
+                />
+
+                <!-- Center Intersection Core -->
+                <circle cx="230" cy="216" r="40" fill="url(#core-glow)" />
+                <circle cx="230" cy="216" r="24" fill="#0B0F19" stroke="#F8FAFC" stroke-width="2" />
+                <text x="230" y="214" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="9.5" font-weight="700">SCOP</text>
+                <text x="230" y="225" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="8" font-weight="600">GRANT</text>
+
+                <!-- Ring Labels -->
+                <text x="230" y="96" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700" letter-spacing="0.06em">WHO &amp; WHEN</text>
+                <text x="230" y="113" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="11.5" font-weight="600">Solid Pod Policy</text>
+                <text x="230" y="128" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5">Tier · Mode · Window</text>
+
+                <text x="130" y="268" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.05em">WHERE &amp; SAFETY</text>
+                <text x="130" y="284" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="11.5" font-weight="600">Device Context</text>
+                <text x="130" y="299" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5">Sensors · Guest Trust</text>
+
+                <text x="330" y="268" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.05em">HOW</text>
+                <text x="330" y="284" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="11.5" font-weight="600">Caller Protocols</text>
+                <text x="330" y="299" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5">MCP · WebRTC · CoAP</text>
+
+                <!-- Gatekeeper Caption -->
+                <text x="230" y="366" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5" letter-spacing="0.08em">TRUSTED GATEKEEPER BOUNDARY</text>
+              </svg>
+
+              <div class="formula-bar" aria-label="Five-stage capability intersection formula">
+                EffectiveEndpoints = F<sub>caller</sub>(F<sub>safety</sub>(F<sub>guest</sub>(F<sub>mode</sub>(F<sub>tier</sub>(Caller, Policy)))))
+              </div>
+            </div>
+
+            <!-- Domain Breakdown Cards -->
+            <div class="constraint-stack">
+              <div class="constraint-card">
+                <div class="constraint-card-head">
+                  <h3 class="constraint-title">
+                    <span class="pill-marker pill-marker-cyan" aria-hidden="true"></span>
+                    <span>WHO &amp; WHEN — Solid Pod Policy</span>
+                  </h3>
+                  <span class="algebra-val tag-cyan">/profile/gatekeeper.json</span>
+                </div>
+                <p class="constraint-desc">
+                  Resolves the DPoP-authenticated caller WebID by strict first-match precedence (<code class="inline-code">InnerCircle &gt; Business &gt; Unknown</code>), filters channels by active availability mode, and enforces IANA timezone <code class="inline-code">schedulingWindow</code> rules.
+                </p>
+                <div class="token-row">
+                  <span class="token-chip">InnerCircle</span>
+                  <span class="token-chip">Business</span>
+                  <span class="token-chip">Unknown</span>
+                  <span class="token-chip">Available</span>
+                  <span class="token-chip">FocusWork</span>
+                  <span class="token-chip">Traveling</span>
+                  <span class="token-chip">EmergencyOnly</span>
+                </div>
+              </div>
+
+              <div class="constraint-card">
+                <div class="constraint-card-head">
+                  <h3 class="constraint-title">
+                    <span class="pill-marker pill-marker-amber" aria-hidden="true"></span>
+                    <span>WHERE &amp; SAFETY — Live Device Context</span>
+                  </h3>
+                  <span class="algebra-val tag-amber">Fail-Closed Sensors</span>
+                </div>
+                <p class="constraint-desc">
+                  Applies server-side <code class="inline-code">guestDevicePolicy</code> overlays on borrowed hosts (<code class="inline-code">ephemeral_guest</code>), checks healthy local plugins, and runs non-bypassable physical safety guards (e.g., stripping <code class="inline-code">webrtc-video</code> while driving or when telemetry conflicts).
+                </p>
+                <div class="token-row">
+                  <span class="token-chip">motion_state: driving</span>
+                  <span class="token-chip">device_trust: owner | ephemeral_guest</span>
+                  <span class="token-chip">policy_epoch</span>
+                </div>
+              </div>
+
+              <div class="constraint-card">
+                <div class="constraint-card-head">
+                  <h3 class="constraint-title">
+                    <span class="pill-marker pill-marker-emerald" aria-hidden="true"></span>
+                    <span>HOW — Caller Protocols &amp; Hypermedia</span>
+                  </h3>
+                  <span class="algebra-val tag-emerald">supported_protocols</span>
+                </div>
+                <p class="constraint-desc">
+                  Intersects surviving capabilities with the caller’s declared transports and mints queryless, <code class="inline-code">aud</code>-pinned endpoints paired with RFC 8288 <code class="inline-code">Link</code> headers—zero client URI string concatenation.
+                </p>
+                <div class="token-row">
+                  <span class="token-chip">mcp-2026-07-28</span>
+                  <span class="token-chip">webrtc-video</span>
+                  <span class="token-chip">webrtc-audio</span>
+                  <span class="token-chip">matrix-messaging</span>
+                  <span class="token-chip">coap-v1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strict 5-Stage Pipeline Bar -->
+          <div class="pipeline-bar" aria-label="Mandatory Five-Stage Evaluation Order">
+            <div class="pipeline-bar-label">Mandatory Five-Stage Gatekeeper Evaluation Order (SPEC §3.1)</div>
+            <div class="pipeline-steps">
+              <div class="pipeline-node">
+                <span class="pipeline-node-num">STAGE 01 · F_tier</span>
+                <strong>Tier Resolution</strong>
+                <span>WebID match + guest tier suppression</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-node-num">STAGE 02 · F_mode</span>
+                <strong>Mode Filter</strong>
+                <span>Available, FocusWork, Traveling, EmergencyOnly</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-node-num">STAGE 03 · F_guest</span>
+                <strong>Guest Overlay</strong>
+                <span>Server-side category &amp; projection filter</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-node-num">STAGE 04 · F_safety</span>
+                <strong>Safety Interlocks</strong>
+                <span>Plugin health + fail-closed motion guard</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-node-num">STAGE 05 · F_caller</span>
+                <strong>Caller Protocols</strong>
+                <span>Grant scoped tokens or privacy fallback</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Interactive Handshake Simulator (Client-Side JS)
+         ==================================================================== -->
+    <section class="section section-alt" id="simulator" aria-labelledby="simulator-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Interactive Conformance Sandbox</div>
+          <h2 class="section-title" id="simulator-heading">Live SCOP Handshake Simulator</h2>
+          <p class="section-lead">
+            Toggle Caller Tier, Principal Mode, and Device Context to inspect how the Gatekeeper evaluates all five stages and computes the exact <code class="inline-code">POST /scop/access</code> (<code class="inline-code">gatekeeper_uri</code>) response, RFC 8288 <code class="inline-code">Link</code> headers, and anti-stalking redactions.
+          </p>
+        </div>
+
+        <div class="simulator-shell">
+          <!-- Conformance Vector Quick Presets -->
+          <div class="sim-presets" role="group" aria-label="Conformance scenario presets">
+            <span class="sim-presets-label">Presets:</span>
+            <button type="button" class="preset-btn is-active" id="preset-driving-safety" data-tier="InnerCircle" data-mode="Available" data-context="vehicle_driving">
+              Driving Safety Interlock (VEC-01)
+            </button>
+            <button type="button" class="preset-btn" id="preset-parked-unlock" data-tier="InnerCircle" data-mode="Available" data-context="vehicle_parked">
+              Parked Video Unlock
+            </button>
+            <button type="button" class="preset-btn" id="preset-work-hours" data-tier="Business" data-mode="FocusWork" data-context="home_hub">
+              Scoped Recruiter MCP
+            </button>
+            <button type="button" class="preset-btn" id="preset-guest-suppress" data-tier="InnerCircle" data-mode="Available" data-context="borrowed_phone">
+              Guest Phone Vault Suppression (VEC-05)
+            </button>
+            <button type="button" class="preset-btn" id="preset-guest-business" data-tier="Business" data-mode="Available" data-context="borrowed_phone">
+              Guest Roaming Messaging (VEC-07)
+            </button>
+            <button type="button" class="preset-btn" id="preset-unknown-redact" data-tier="Unknown" data-mode="FocusWork" data-context="vehicle_driving">
+              Unknown Anti-Stalking (VEC-02)
+            </button>
+            <button type="button" class="preset-btn" id="preset-emergency-deny" data-tier="Business" data-mode="EmergencyOnly" data-context="home_hub">
+              EmergencyOnly 403 (VEC-04)
+            </button>
+          </div>
+
+          <!-- 3 Interactive Dropdown Controls -->
+          <div class="sim-controls">
+            <div class="control-group">
+              <label class="control-label" for="sim-caller-tier">
+                <span>Caller Tier</span>
+                <span class="control-hint">Solid-OIDC + DPoP</span>
+              </label>
+              <select class="sim-select" id="sim-caller-tier">
+                <option value="InnerCircle" selected>InnerCircle</option>
+                <option value="Business">Business</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="sim-principal-mode">
+                <span>Principal Mode</span>
+                <span class="control-hint">currentMode</span>
+              </label>
+              <select class="sim-select" id="sim-principal-mode">
+                <option value="Available" selected>Available</option>
+                <option value="FocusWork">FocusWork</option>
+                <option value="Traveling">Traveling</option>
+                <option value="EmergencyOnly">EmergencyOnly</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="sim-device-context">
+                <span>Device Context</span>
+                <span class="control-hint">Sensors &amp; Trust</span>
+              </label>
+              <select class="sim-select" id="sim-device-context">
+                <option value="vehicle_driving" selected>Vehicle (Driving)</option>
+                <option value="vehicle_parked">Vehicle (Parked)</option>
+                <option value="home_hub">Home Hub (Work Hours)</option>
+                <option value="borrowed_phone">Borrowed Guest Phone</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Split Output Workspace -->
+          <div class="sim-workspace">
+            <!-- Left: Live Five-Stage Pipeline & Channel Diff -->
+            <div class="sim-trace-pane">
+              <div class="sim-outcome-banner state-granted" id="sim-outcome-banner" aria-live="polite">
+                <div class="sim-outcome-top">
+                  <span class="sim-outcome-title" id="sim-outcome-title">Context-Adapted Scoped Grant</span>
+                  <span class="trace-badge tag-emerald" id="sim-status-badge">HTTP 200 OK</span>
+                </div>
+                <p class="sim-outcome-summary" id="sim-outcome-summary"></p>
+              </div>
+
+              <div>
+                <div class="channel-matrix-title">Five-Stage Gatekeeper Trace</div>
+                <ul class="trace-stage-list" id="sim-stage-list" aria-label="Gatekeeper pipeline trace"></ul>
+              </div>
+
+              <div>
+                <div class="channel-matrix-title">Evaluated Capability Channels</div>
+                <div class="channel-pills" id="sim-channel-pills"></div>
+              </div>
+            </div>
+
+            <!-- Right: HTTP Response Headers & Syntax-Highlighted JSON -->
+            <div class="sim-output-pane">
+              <div class="code-toolbar">
+                <div class="http-line">
+                  <span class="http-method">POST</span>
+                  <span class="http-uri">/scop/access</span>
+                  <span class="mono" style="color:var(--text-muted);font-size:0.75rem;">(discovered gatekeeper_uri)</span>
+                </div>
+                <button type="button" class="copy-btn" id="sim-copy-btn" aria-label="Copy JSON response to clipboard">
+                  <span id="sim-copy-label">Copy JSON</span>
+                </button>
+              </div>
+              <div class="sim-headers-box" id="sim-response-headers" aria-label="Simulated HTTP response headers"></div>
+              <pre class="sim-code-pre" id="sim-json-output" aria-live="polite"><code></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Three-Step Wire Protocol Walkthrough (Tabbed Code Viewer)
+         ==================================================================== -->
+    <section class="section" id="wire-protocol" aria-labelledby="wire-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Wire Protocol Walkthrough</div>
+          <h2 class="section-title" id="wire-heading">Three Steps from WebID to Sender-Constrained Execution</h2>
+          <p class="section-lead">
+            SCOP uses Capability-Bound Hypermedia and end-to-end RFC 9449 DPoP proof-of-possession across discovery, capability negotiation, and execution—with zero hardcoded paths after Step 1 and zero plain <code class="inline-code">Bearer</code> tokens.
+          </p>
+        </div>
+
+        <div class="wire-shell">
+          <div class="wire-tabs" role="tablist" aria-label="SCOP Three-Step Wire Protocol">
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="tab-step-1"
+              aria-selected="true"
+              aria-controls="panel-step-1"
+              tabindex="0"
+            >
+              <span class="wire-tab-step">Step 01 · Discovery</span>
+              <span class="wire-tab-title">Direct WebID RDF &amp; /.well-known/scop</span>
+            </button>
+
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="tab-step-2"
+              aria-selected="false"
+              aria-controls="panel-step-2"
+              tabindex="-1"
+            >
+              <span class="wire-tab-step">Step 02 · Handshake</span>
+              <span class="wire-tab-title">POST &lt;gatekeeper_uri&gt; (/scop/access)</span>
+            </button>
+
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="tab-step-3"
+              aria-selected="false"
+              aria-controls="panel-step-3"
+              tabindex="-1"
+            >
+              <span class="wire-tab-step">Step 03 · Execution</span>
+              <span class="wire-tab-title">Scoped Stateless MCP &amp; Epoch Guard</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Direct Discovery -->
+          <div class="wire-panel" id="panel-step-1" role="tabpanel" aria-labelledby="tab-step-1">
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                Callers first dereference the Principal’s HTTPS WebID RDF profile for <code class="inline-code">&lt;principal_webid&gt; scop:gatekeeper ?target</code> (multi-tenant safe primary precedence), falling back to <code class="inline-code">GET /.well-known/scop</code> only when the RDF predicate is absent. Clients verify byte-identical <code class="inline-code">principal_webid</code> and negotiate an IANA JOSE/COSE asymmetric algorithm from <code class="inline-code">supported_algs</code>.
+              </p>
+            </div>
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>Primary: WebID RDF Profile (text/turtle) &amp; Fallback Request</span>
+                  <span class="tag-cyan algebra-val">HTTPS · TLS 1.3+</span>
+                </div>
+                <pre><code><span class="tok-comment"># 1a. Primary Precedence — Dereference Principal WebID RDF</span>
+@prefix scop:  &lt;https://w3id.org/scop/ns#&gt; .
+@prefix solid: &lt;http://www.w3.org/ns/solid/terms#&gt; .
+
+&lt;https://sergio.example/profile/card#me&gt;
+    solid:oidcIssuer &lt;https://oidc.sergio.example&gt; ;
+    scop:gatekeeper  &lt;https://gk.sergio.example/scop/access&gt; .
+
+<span class="tok-comment"># 1b. Single-Tenant Fallback (only if scop:gatekeeper is absent)</span>
+GET /.well-known/scop HTTP/2
+Host: sergio.example
+Accept: application/json</code></pre>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>200 OK — SCOPDiscoveryDocument</span>
+                  <button type="button" class="copy-btn wire-copy-btn" data-copy-target="wire-code-1">Copy</button>
+                </div>
+                <pre id="wire-code-1"><code>HTTP/2 200 OK
+Content-Type: application/json
+Cache-Control: public, max-age=300
+Link: &lt;https://gk.sergio.example/scop/access&gt;; rel="https://w3id.org/scop/rel/gatekeeper"
+Link: &lt;https://gk.sergio.example/scop/keys&gt;; rel="https://w3id.org/scop/rel/jwks"
+
+{
+  "protocol_version": "1.0",
+  "principal_webid": "https://sergio.example/profile/card#me",
+  "gatekeeper_uri": "https://gk.sergio.example/scop/access",
+  "jwks_uri": "https://gk.sergio.example/scop/keys",
+  "guest_device_auth_uri": "https://gk.sergio.example/scop/guest-device-auth",
+  "supported_auth": ["solid-oidc-dpop"],
+  "supported_algs": ["ML-DSA-65", "ML-DSA-87", "EdDSA"]
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Capability Handshake -->
+          <div class="wire-panel" id="panel-step-2" role="tabpanel" aria-labelledby="tab-step-2" hidden>
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                The Calling Entity posts its <code class="inline-code">SCOPAccessRequest</code> to the discovered <code class="inline-code">gatekeeper_uri</code> (e.g., <code class="inline-code">POST /scop/access</code>) with <code class="inline-code">Authorization: DPoP &lt;solid_oidc_token&gt;</code> and a single-use <code class="inline-code">DPoP</code> proof JWT. The Gatekeeper verifies <code class="inline-code">&lt;caller_webid&gt; solid:oidcIssuer &lt;iss&gt;</code>, evaluates the five-stage intersection, and issues endpoint-pinned <code class="inline-code">scop-session+jwt</code> tokens plus <code class="inline-code">renegotiate_uri</code>.
+              </p>
+            </div>
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>Request — POST &lt;gatekeeper_uri&gt;</span>
+                  <button type="button" class="copy-btn wire-copy-btn" data-copy-target="wire-code-2a">Copy</button>
+                </div>
+                <pre id="wire-code-2a"><code>POST /scop/access HTTP/2
+Host: gk.sergio.example
+Content-Type: application/json
+Accept: application/json, application/problem+json
+Authorization: DPoP &lt;SOLID_OIDC_ID_TOKEN&gt;
+DPoP: &lt;DPOP_PROOF_JWT: typ="dpop+jwt", htm="POST",
+       htu="https://gk.sergio.example/scop/access", ath="..."&gt;
+
+{
+  "caller_webid": "https://recruiter.example/profile/card#me",
+  "intent": "schedule_architecture_review",
+  "supported_protocols": ["mcp-2026-07-28", "webrtc-video"]
+}</code></pre>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>Response — 200 OK (SCOPAccessResponse)</span>
+                  <button type="button" class="copy-btn wire-copy-btn" data-copy-target="wire-code-2b">Copy</button>
+                </div>
+                <pre id="wire-code-2b"><code>HTTP/2 200 OK
+Content-Type: application/json
+Link: &lt;https://w3id.org/scop/v1/schemas/scop-context.json&gt;; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"
+Link: &lt;https://gk.sergio.example/scop/access&gt;; rel="https://w3id.org/scop/rel/renegotiate"
+
+{
+  "status": "granted_scoped",
+  "matched_tier": "Business",
+  "active_mode": "FocusWork",
+  "policy_epoch": 42,
+  "expires_in": 300,
+  "renegotiate_uri": "https://gk.sergio.example/scop/access",
+  "endpoints": [
+    {
+      "protocol": "mcp-2026-07-28",
+      "uri": "https://gk.sergio.example/mcp",
+      "session_token": "&lt;DPOP_BOUND_SCOP_SESSION_JWT&gt;",
+      "permitted_tools": ["read_free_busy", "propose_meeting"],
+      "constraints": "Scoped to Europe/Lisbon TUE-THU 14:00-17:00."
+    }
+  ]
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Scoped Stateless MCP Execution -->
+          <div class="wire-panel" id="panel-step-3" role="tabpanel" aria-labelledby="tab-step-3" hidden>
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                The caller invokes the negotiated <code class="inline-code">endpoints[i].uri</code> (<code class="inline-code">POST /mcp</code>) with <code class="inline-code">MCP-Protocol-Version: 2026-07-28</code>, presenting the <code class="inline-code">SCOPSessionJWT</code> (<code class="inline-code">typ: "scop-session+jwt"</code>, <code class="inline-code">aud === endpoints[i].uri</code>) and a fresh <code class="inline-code">DPoP</code> proof. The server filters <code class="inline-code">tools/list</code> strictly to <code class="inline-code">claims["permitted_tools"]</code>, rejects unauthorized <code class="inline-code">tools/call</code> attempts with JSON-RPC <code class="inline-code">-32003</code> (<code class="inline-code">HTTP 403 Forbidden</code>), and returns <code class="inline-code">409 Conflict</code> (<code class="inline-code">epoch_revoked</code>) if safety state shifts mid-session.
+              </p>
+            </div>
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>tools/list Filtered to claims["permitted_tools"]</span>
+                  <button type="button" class="copy-btn wire-copy-btn" data-copy-target="wire-code-3a">Copy</button>
+                </div>
+                <pre id="wire-code-3a"><code>POST /mcp HTTP/2
+Host: gk.sergio.example
+Content-Type: application/json
+MCP-Protocol-Version: 2026-07-28
+Authorization: DPoP &lt;SCOP_SESSION_JWT&gt;
+DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
+
+{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+
+<span class="tok-comment"># HTTP/2 200 OK — book_slot omitted for Business tier</span>
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {"name": "read_free_busy", "description": "Read masked busy blocks"},
+      {"name": "propose_meeting", "description": "Propose slot in window"}
+    ]
+  }
+}</code></pre>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>Unauthorized tools/call Rejected (HTTP 403 · -32003)</span>
+                  <button type="button" class="copy-btn wire-copy-btn" data-copy-target="wire-code-3b">Copy</button>
+                </div>
+                <pre id="wire-code-3b"><code><span class="tok-comment"># Caller attempts unauthorized direct booking tool</span>
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {"name": "book_slot", "arguments": {"slot": "2027-01-05T15:00Z"}}
+}
+
+<span class="tok-comment"># HTTP/2 403 Forbidden — blocked before tool handler runs</span>
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "error": {
+    "code": -32003,
+    "message": "Tool 'book_slot' is not permitted by active SCOPSessionJWT claims.",
+    "data": {
+      "permitted_tools": ["read_free_busy", "propose_meeting"],
+      "policy_epoch": 42
+    }
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. Real-World Use Cases (4-Card Grid)
+         ==================================================================== -->
+    <section class="section section-alt" id="use-cases" aria-labelledby="use-cases-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Practical Deployments</div>
+          <h2 class="section-title" id="use-cases-heading">Real-World Use Cases</h2>
+          <p class="section-lead">
+            One protocol scales cleanly across automotive head-units, personal AI scheduling agents, federated social networks, and untrusted borrowed hardware.
+          </p>
+        </div>
+
+        <div class="cards-grid-4">
+          <!-- Use Case 1 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon feature-icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 17h14v-5l-2-5H7l-2 5v5Z"></path>
+                  <circle cx="7.5" cy="17.5" r="1.5"></circle>
+                  <circle cx="16.5" cy="17.5" r="1.5"></circle>
+                </svg>
+              </div>
+              <span class="algebra-val tag-amber">Automotive Safety</span>
+            </div>
+            <h3 class="feature-title">Safe In-Car Communications</h3>
+            <p class="feature-body">
+              While driving, fail-closed sensor fusion suppresses <code class="inline-code">webrtc-video</code> even for <code class="inline-code">InnerCircle</code> family members, granting hands-free <code class="inline-code">webrtc-audio</code> instead. Shifting into park bumps <code class="inline-code">policy_epoch</code> to unlock video + audio; shifting back into drive terminates active video RTP tracks within 1 second.
+            </p>
+            <div class="feature-meta">
+              <span>WHIP/WHEP (RFC 9725)</span>
+              <span>·</span>
+              <span>&lt;1s Epoch Downgrade</span>
+            </div>
+          </article>
+
+          <!-- Use Case 2 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <span class="algebra-val tag-cyan">Agentic MCP</span>
+            </div>
+            <h3 class="feature-title">Scoped AI Agent Scheduling</h3>
+            <p class="feature-body">
+              Trusted friends’ agents (<code class="inline-code">InnerCircle</code>) receive <code class="inline-code">book_slot</code> to confirm meetings directly. Recruiters’ bots (<code class="inline-code">Business</code>) only see masked free/busy blocks and propose slots inside your IANA <code class="inline-code">schedulingWindow</code>. Unauthenticated bots land in a <code class="inline-code">sandboxed-intake-form</code> with zero schedule leakage.
+            </p>
+            <div class="feature-meta">
+              <span>mcp-2026-07-28</span>
+              <span>·</span>
+              <span>IANA Timezone Windows</span>
+            </div>
+          </article>
+
+          <!-- Use Case 3 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon feature-icon-emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </div>
+              <span class="algebra-val tag-emerald">Unlinkable Personas</span>
+            </div>
+            <h3 class="feature-title">One Pod, Many Socials</h3>
+            <p class="feature-body">
+              Persona projection files (<code class="inline-code">/profile/projections/&lt;plugin&gt;.json</code>) inject only explicit handles, persona-isolated CDN avatars, bios, and <code class="inline-code">outboundPermissions</code> into social bridges—never raw Pod credentials—while elevating inbound DMs only after verifying protocol signatures and bidirectional <code class="inline-code">scop:linkedSocialActor</code> links.
+            </p>
+            <div class="feature-meta">
+              <span>Zero Pod Token Exposure</span>
+              <span>·</span>
+              <span>Verified Inbound Routing</span>
+            </div>
+          </article>
+
+          <!-- Use Case 4 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <span class="algebra-val tag-cyan">ephemeral_guest</span>
+            </div>
+            <h3 class="feature-title">Zero-Trace Borrowed Device Roaming</h3>
+            <p class="feature-body">
+              Enter only your WebID on a friend’s phone or rental car, approve via Passkey with physical proximity or 6-digit SAS verification (RFC 8628 + <code class="inline-code">dpop_jkt</code>), operate strictly from volatile RAM-only keys while <code class="inline-code">guestDevicePolicy</code> strips <code class="inline-code">InnerCircle</code> vaults server-side, and wipe everything on TTL expiry or <code class="inline-code">DELETE &lt;guest_session_uri&gt;</code>.
+            </p>
+            <div class="feature-meta">
+              <span>RAM-Only Ephemeral JWK</span>
+              <span>·</span>
+              <span>Remote Kill-Switch</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Security, Privacy & Crypto-Agility (4-Item Grid)
+         ==================================================================== -->
+    <section class="section" id="security" aria-labelledby="security-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Cryptographic &amp; Safety Invariants</div>
+          <h2 class="section-title" id="security-heading">Security, Privacy &amp; Post-Quantum Crypto-Agility</h2>
+          <p class="section-lead">
+            SCOP is engineered around fail-closed verification, anti-stalking hypermedia minimization, and strictly language- and library-agnostic cryptographic negotiation.
+          </p>
+        </div>
+
+        <div class="cards-grid-4">
+          <!-- Security 1 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="algebra-val tag-cyan">Solid-OIDC + RFC 9449</span>
+            </div>
+            <h3 class="feature-title">Cryptographic Caller Binding</h3>
+            <p class="feature-body">
+              Gatekeepers verify <code class="inline-code">&lt;webid&gt; solid:oidcIssuer &lt;iss&gt;</code> and enforce RFC 9449 DPoP across both Step 2 and Step 3: checking <code class="inline-code">typ</code> separation (<code class="inline-code">dpop+jwt</code> and <code class="inline-code">scop-session+jwt</code>), <code class="inline-code">cnf.jkt</code> key thumbprints, exact <code class="inline-code">htm</code>/<code class="inline-code">htu</code>/<code class="inline-code">ath</code> binding, <code class="inline-code">|now - iat| &lt;= 60s</code> skew, <code class="inline-code">3xx</code> redirect prohibition, and an atomic single-use <code class="inline-code">(jkt, jti)</code> replay cache.
+            </p>
+            <div class="feature-meta">
+              <span>Zero Plain Bearer Fallback</span>
+              <span>·</span>
+              <span>Link Header Parity</span>
+            </div>
+          </article>
+
+          <!-- Security 2 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon feature-icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <span class="algebra-val tag-amber">Fail-Closed Hardware</span>
+            </div>
+            <h3 class="feature-title">Physical Safety Precedence</h3>
+            <p class="feature-body">
+              Live hardware and motion guards execute <em>after</em> tier and mode resolution, ensuring physical safety deterministically overrides every trust tier—including <code class="inline-code">InnerCircle</code>. Stale or conflicting vehicle telemetry evaluates fail-closed (<code class="inline-code">motion_state: "unknown"</code>), and motion transitions immediately advance <code class="inline-code">policy_epoch</code> (<code class="inline-code">409 epoch_revoked</code>).
+            </p>
+            <div class="feature-meta">
+              <span>Sensors Override Trust Tiers</span>
+              <span>·</span>
+              <span>Max 1 Auto Re-Handshake</span>
+            </div>
+          </article>
+
+          <!-- Security 3 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon feature-icon-emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="algebra-val tag-emerald">Untrusted Peer Data</span>
+            </div>
+            <h3 class="feature-title">Prompt-Injection &amp; Stalking Isolation</h3>
+            <p class="feature-body">
+              Peer-supplied strings (<code class="inline-code">intent</code>, <code class="inline-code">constraints</code>, tool descriptions) reject control and Unicode Bidi-override characters (<code class="inline-code">U+202A..U+202E</code>, <code class="inline-code">U+2066..U+2069</code>), never influence tier or ACP resolution, and are isolated from privileged LLM system prompts. Responses for <code class="inline-code">Unknown</code> callers redact <code class="inline-code">active_mode</code>, <code class="inline-code">device_context</code>, and lifecycle URIs.
+            </p>
+            <div class="feature-meta">
+              <span>400 on Bidi/Control Chars</span>
+              <span>·</span>
+              <span>Zero Presence Stalking</span>
+            </div>
+          </article>
+
+          <!-- Security 4 -->
+          <article class="feature-card">
+            <div class="feature-card-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="algebra-val tag-cyan">IANA JOSE / COSE</span>
+            </div>
+            <h3 class="feature-title">Library-Agnostic Crypto-Agility</h3>
+            <p class="feature-body">
+              SCOP never hardcodes a fixed curve, runtime, or cryptographic vendor. Endpoints negotiate asymmetric algorithms via registered IANA JOSE and COSE identifiers (<code class="inline-code">supported_algs</code>, <code class="inline-code">WWW-Authenticate: DPoP algs=...</code>) for seamless classical, hybrid, and NIST post-quantum adoption (e.g., ML-DSA, SLH-DSA), alongside <code class="inline-code">&gt;= 256</code>-bit digests and mandatory TLS 1.3+ / DTLS 1.3+ (with hybrid PQ key exchange recommended).
+            </p>
+            <div class="feature-meta">
+              <span>Post-Quantum Ready</span>
+              <span>·</span>
+              <span>TLS 1.3+ / DTLS 1.3+</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. Normative Specification Artifacts & Call to Action
+         ==================================================================== -->
+    <section class="section section-alt" id="spec" aria-labelledby="spec-heading">
+      <div class="container">
+        <div class="spec-cta-box">
+          <div>
+            <div class="eyebrow">Open Standards &amp; Conformance</div>
+            <h2 class="section-title" id="spec-heading">Implement, Review &amp; Shape SCOP v1.0</h2>
+            <p class="section-lead" style="margin-bottom: 24px;">
+              SCOP v1.0 is an open Draft Standard published under the royalty-free <strong>Open Web Foundation Final Specification Agreement 1.0 (OWFa 1.0)</strong>, with JSON Schemas and conformance test vectors dual-licensed under <strong>Apache-2.0</strong>. Whether you build AI agents, Solid Pod tooling, automotive gateways, or federated bridges, inspect the normative artifacts and contribute.
+            </p>
+            <div class="hero-ctas" style="margin-bottom: 0;">
+              <a
+                class="btn btn-primary"
+                id="footer-cta-spec"
+                href="https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Read SPEC.md</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                id="footer-cta-agents"
+                href="https://github.com/scop-protocol/scop-spec/blob/main/AGENTS.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Implementation Guide (AGENTS.md)</span>
+              </a>
+            </div>
+          </div>
+
+          <ul class="spec-links-list" aria-label="Normative SCOP repository artifacts">
+            <li>
+              <a
+                class="spec-resource-link"
+                id="resource-link-spec"
+                href="https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>SPEC.md</span>
+                <span class="spec-resource-desc">Normative wire &amp; security spec →</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="spec-resource-link"
+                id="resource-link-agents"
+                href="https://github.com/scop-protocol/scop-spec/blob/main/AGENTS.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>AGENTS.md</span>
+                <span class="spec-resource-desc">6 mandatory SDK invariants →</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="spec-resource-link"
+                id="resource-link-schemas"
+                href="https://github.com/scop-protocol/scop-spec/tree/main/schemas"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>schemas/*.json</span>
+                <span class="spec-resource-desc">JSON Schema 2020-12 &amp; JSON-LD →</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="spec-resource-link"
+                id="resource-link-vectors"
+                href="https://github.com/scop-protocol/scop-spec/blob/main/vectors/handshake-conformance-vectors.json"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>vectors/*.json</span>
+                <span class="spec-resource-desc">Automated conformance vectors →</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="spec-resource-link"
+                id="resource-link-adrs"
+                href="https://github.com/scop-protocol/scop-spec/tree/main/docs/adr"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>docs/adr/0001–0007</span>
+                <span class="spec-resource-desc">Architecture Decision Records →</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <div class="brand-link" style="pointer-events: none;">
+          <img src="./assets/favicon.svg" alt="" width="24" height="24" />
+          <span class="brand-wordmark">SCOP</span>
+          <span class="mono" style="font-size:0.78rem;color:var(--accent-cyan);">Draft Standard · v1.0</span>
+        </div>
+        <p class="footer-note">
+          <strong>SCOP v1.0</strong> (<em>Sovereign Capability &amp; Session Handshake Protocol</em>) is an open Draft Standard. Specification &amp; ADRs licensed under OWFa 1.0; JSON Schemas &amp; Conformance Vectors licensed under OWFa 1.0 / Apache-2.0. Zero trackers, zero central registries.
+        </p>
+      </div>
+
+      <ul class="footer-links" aria-label="Footer repository links">
+        <li>
+          <a href="https://github.com/scop-protocol/scop-spec" target="_blank" rel="noopener noreferrer">Repository</a>
+        </li>
+        <li>
+          <a href="https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>
+        </li>
+        <li>
+          <a href="https://github.com/scop-protocol/scop-spec/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+        </li>
+        <li>
+          <a href="https://github.com/scop-protocol/scop-spec/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
