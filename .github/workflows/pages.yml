@@ -1,6 +1,9 @@
 name: Deploy SCOP Static Showcase to GitHub Pages
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
@@ -8,22 +11,115 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
 
 jobs:
+  validate-site:
+    name: validate-site
+    runs-on: ubuntu-latest
+    concurrency:
+      group: "validate-site-${{ github.workflow }}-${{ github.ref }}"
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Validate static bundle, JS syntax, and zero-tracker invariant
+        run: |
+          set -euo pipefail
+
+          # 1. Verify required files exist and assets are non-empty
+          test -f .nojekyll
+          for f in index.html css/styles.css js/app.js assets/favicon.svg assets/og-card.png; do
+            if [ ! -s "$f" ]; then
+              echo "::error file=$f::Required asset '$f' is missing or empty"
+              exit 1
+            fi
+          done
+
+          # 2. Verify JavaScript syntax
+          node --check js/app.js
+
+          # 3. Stage clean _site bundle and verify isolation
+          rm -rf _site
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets css js _site/
+          test ! -e _site/README.md
+          test ! -e _site/.github
+
+          # 4. Enforce zero external runtime dependencies/trackers and valid local asset paths
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+          from html.parser import HTMLParser
+
+          site = pathlib.Path("_site")
+          html_text = (site / "index.html").read_text(encoding="utf-8")
+          css_text = (site / "css/styles.css").read_text(encoding="utf-8")
+
+          class AssetChecks(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.errors = []
+
+              def handle_starttag(self, tag, attrs):
+                  attr = dict(attrs)
+                  rel = (attr.get("rel") or "").lower().split()
+                  if tag in ("script", "iframe", "img", "audio", "video", "source", "embed", "object"):
+                      url = attr.get("src") or attr.get("data")
+                      if url:
+                          self._check_url(tag, url)
+                  elif tag == "link":
+                      href = attr.get("href")
+                      if href and "canonical" not in rel:
+                          self._check_url(f"link[rel={' '.join(rel)}]", href)
+
+              def _check_url(self, label, url):
+                  if re.match(r"^(https?:)?//", url, re.IGNORECASE):
+                      self.errors.append(f"External runtime asset/tracker forbidden in <{label}>: {url}")
+                      return
+                  if url.startswith(("data:", "#", "mailto:")):
+                      return
+                  clean = url.split("?", 1)[0].split("#", 1)[0]
+                  if not clean:
+                      return
+                  target = (site / clean.lstrip("/")).resolve()
+                  if not str(target).startswith(str(site.resolve())) or not target.is_file():
+                      self.errors.append(f"Broken local asset reference in <{label}>: {url}")
+
+          parser = AssetChecks()
+          parser.feed(html_text)
+
+          if re.search(r"@import\s+", css_text, re.IGNORECASE):
+              parser.errors.append("CSS @import is forbidden (zero external runtime dependency policy)")
+          for match in re.finditer(r"url\(\s*['\"]?((?:https?:)?//[^)'\"\s]+)", css_text, re.IGNORECASE):
+              parser.errors.append(f"External CSS url() forbidden: {match.group(1)}")
+
+          if parser.errors:
+              for err in parser.errors:
+                  print(f"::error::{err}", file=sys.stderr)
+              sys.exit(1)
+          print("Zero-tracker & local asset integrity check passed.")
+          PY
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate-site
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Stage static site bundle
         run: |
@@ -32,13 +128,13 @@ jobs:
           cp -r assets css js _site/
 
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
