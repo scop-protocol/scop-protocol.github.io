@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SCOP — Sovereign Capability &amp; Session Handshake Protocol (Standard v1.0)</title>
+  <title>SCOP — Sovereign Capability &amp; Session Handshake Protocol (Standard v1.1)</title>
   <meta
     name="description"
-    content="SCOP (Sovereign Capability &amp; Session Handshake Protocol) is an open, decentralized standard replacing central directories and broad OAuth grants with self-sovereign WebID discovery, Solid Pod policies, physical safety interlocks, and DPoP-bound capability sessions."
+    content="SCOP (Sovereign Capability &amp; Session Handshake Protocol) v1.1 is an open, decentralized standard replacing central directories and broad OAuth grants with self-sovereign WebID discovery, Solid Pod policies, extensible protocols (MCP, WebRTC, MQTT v5, Matter 1.4), physical safety interlocks, and DPoP-bound capability sessions."
   />
   <meta name="theme-color" content="#0B0F19" />
   <meta name="color-scheme" content="dark" />
@@ -16,28 +16,28 @@
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SCOP Protocol" />
-  <meta property="og:title" content="SCOP — One Identity. Your Rules. Zero Central Middlemen." />
+  <meta property="og:title" content="SCOP v1.1 — One Identity. Your Rules. Zero Central Middlemen." />
   <meta
     property="og:description"
-    content="Direct, self-sovereign capability handshakes powered by your WebID and W3C Solid Pod—with fail-closed physical safety interlocks, DPoP proof-of-possession, and zero-trace guest roaming."
+    content="Direct, self-sovereign capability handshakes powered by your WebID and W3C Solid Pod—spanning MCP, WebRTC, MQTT v5, and Matter 1.4 with fail-closed automotive safety interlocks and zero-trace guest roaming."
   />
   <meta property="og:url" content="https://scop-protocol.github.io/" />
   <meta property="og:image" content="https://scop-protocol.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="SCOP Standard v1.0 — Hexagonal shield intersecting three capability rings" />
+  <meta property="og:image:alt" content="SCOP Standard v1.1 — Hexagonal shield intersecting three capability rings" />
 
   <!-- Twitter / X Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SCOP — Sovereign Capability &amp; Session Handshake Protocol" />
+  <meta name="twitter:title" content="SCOP v1.1 — Sovereign Capability &amp; Session Handshake Protocol" />
   <meta
     name="twitter:description"
-    content="Replace all-or-nothing OAuth grants and central lookup registries with self-sovereign WebID discovery, Solid Pod policies, and DPoP-bound capability sessions."
+    content="Replace all-or-nothing OAuth grants and central lookup registries with self-sovereign WebID discovery, Solid Pod policies, extensible protocols, and DPoP-bound capability sessions."
   />
   <meta name="twitter:image" content="https://scop-protocol.github.io/assets/og-card.png" />
-  <meta name="twitter:image:alt" content="SCOP Standard v1.0 — One Identity. Your Rules. Zero Central Middlemen." />
+  <meta name="twitter:image:alt" content="SCOP Standard v1.1 — One Identity. Your Rules. Zero Central Middlemen." />
 
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.1.1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -63,7 +63,7 @@
           <circle cx="32" cy="32.8" r="2.9" fill="#F8FAFC" />
         </svg>
         <span class="brand-wordmark">SCOP</span>
-        <span class="brand-version">v1.0</span>
+        <span class="brand-version">v1.1</span>
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -71,6 +71,7 @@
           <li><a href="#why-scop" id="nav-link-why">Why SCOP</a></li>
           <li><a href="#how-it-works" id="nav-link-how">How It Works</a></li>
           <li><a href="#simulator" id="nav-link-simulator">Simulator</a></li>
+          <li><a href="#topologies" id="nav-link-topologies">Topologies</a></li>
           <li><a href="#use-cases" id="nav-link-use-cases">Use Cases</a></li>
           <li><a href="#security" id="nav-link-security">Security</a></li>
           <li><a href="#spec" id="nav-link-spec">Spec</a></li>
@@ -115,8 +116,8 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
-          <div class="spec-badge" role="note" aria-label="Specification status: Standard version 1.0">
-            <span>Standard · v1.0</span>
+          <div class="spec-badge" role="note" aria-label="Specification status: Standard version 1.1">
+            <span>Standard · v1.1</span>
             <span class="spec-badge-sep" aria-hidden="true">/</span>
             <span class="spec-badge-sub">w3id.org/scop/ns#</span>
           </div>
@@ -258,7 +259,7 @@
           <article class="compare-card compare-card-scop" aria-labelledby="compare-scop-title">
             <div class="compare-header">
               <h3 class="compare-title" id="compare-scop-title">The SCOP Model</h3>
-              <span class="compare-kicker tag-emerald">Self-Sovereign v1.0</span>
+              <span class="compare-kicker tag-emerald">Self-Sovereign v1.1</span>
             </div>
             <ul class="compare-list">
               <li class="compare-item">
@@ -271,22 +272,22 @@
               <li class="compare-item">
                 <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
                 <div>
-                  <strong>Short-Lived DPoP-Bound Capability Tokens</strong>
-                  <span>Every endpoint receives a dedicated <code class="inline-code">scop-session+jwt</code> (<code class="inline-code">expires_in: 300</code>) cryptographically bound to the caller’s RFC 9449 DPoP key, exact <code class="inline-code">aud</code> URI, and <code class="inline-code">policy_epoch</code>.</span>
+                  <strong>Extensible Protocols &amp; Per-Endpoint PoP Tokens</strong>
+                  <span>Negotiate MCP, WebRTC, MQTT v5 (<code class="inline-code">mqtts://</code>), Matter 1.4, or custom vendor transports—each receiving a dedicated <code class="inline-code">scop-session+jwt</code> pinned to exact <code class="inline-code">aud</code>, <code class="inline-code">cnf.jkt</code>, and partitioned <code class="inline-code">permitted_tools</code>.</span>
                 </div>
               </li>
               <li class="compare-item">
                 <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
                 <div>
-                  <strong>Deterministic Tool Filtering &amp; Safety Precedence</strong>
-                  <span>MCP servers filter <code class="inline-code">tools/list</code> strictly to <code class="inline-code">permitted_tools</code>, physical vehicle sensors override even <code class="inline-code">InnerCircle</code> video, and <code class="inline-code">Unknown</code> probes see zero presence telemetry.</span>
+                  <strong>Deterministic Capability Filtering &amp; Safety Precedence</strong>
+                  <span>Plugins enforce partitioned <code class="inline-code">permitted_tools</code>, physical vehicle sensors override even <code class="inline-code">InnerCircle</code> video, and <code class="inline-code">Unknown</code> probes see zero presence telemetry.</span>
                 </div>
               </li>
               <li class="compare-item">
                 <span class="compare-icon compare-icon-scop" aria-hidden="true">✓</span>
                 <div>
-                  <strong>One Solid Pod Across Networks &amp; Guest Hardware</strong>
-                  <span>Isolated persona projections power social bridges without exposing Pod storage, while borrowed devices run from volatile RAM keys with a one-tap <code class="inline-code">DELETE</code> remote kill-switch.</span>
+                  <strong>One Solid Pod Across Cars, Smart Homes &amp; Guest Hardware</strong>
+                  <span>Isolated persona projections power social bridges without exposing Pod storage, while borrowed screens run from volatile RAM keys with a one-tap <code class="inline-code">DELETE</code> remote kill-switch.</span>
                 </div>
               </li>
             </ul>
@@ -320,7 +321,7 @@
               >
                 <title id="svg-diagram-title">SCOP Three-Way Capability Intersection Diagram</title>
                 <desc id="svg-diagram-desc">
-                  A hexagonal Gatekeeper boundary containing three intersecting rings: WHO and WHEN (Pod Policy in cyan), WHERE and SAFETY (Device Context in amber), and HOW (Caller Capabilities in emerald), converging at a central DPoP-bound Scoped Session Grant.
+                  A hexagonal Gatekeeper boundary containing three intersecting rings: WHO and WHEN (Pod Policy in cyan), WHERE and SAFETY (Device Context in amber), and HOW (Extensible Caller Protocols in emerald), converging at a central DPoP-bound Scoped Session Grant.
                 </desc>
                 <defs>
                   <linearGradient id="diag-hex-border" x1="60" y1="30" x2="400" y2="380" gradientUnits="userSpaceOnUse">
@@ -398,9 +399,9 @@
                 <text x="130" y="284" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="11.5" font-weight="600">Device Context</text>
                 <text x="130" y="299" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5">Sensors · Guest Trust</text>
 
-                <text x="330" y="268" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.05em">HOW</text>
+                <text x="330" y="268" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="0.05em">HOW (EXTENSIBLE)</text>
                 <text x="330" y="284" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="11.5" font-weight="600">Caller Protocols</text>
-                <text x="330" y="299" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5">MCP · WebRTC · CoAP</text>
+                <text x="330" y="299" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.2">MCP · RTC · MQTT · Matter</text>
 
                 <!-- Gatekeeper Caption -->
                 <text x="230" y="366" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="9.5" letter-spacing="0.08em">TRUSTED GATEKEEPER BOUNDARY</text>
@@ -444,7 +445,7 @@
                   <span class="algebra-val tag-amber">Fail-Closed Sensors</span>
                 </div>
                 <p class="constraint-desc">
-                  Applies server-side <code class="inline-code">guestDevicePolicy</code> overlays on borrowed hosts (<code class="inline-code">ephemeral_guest</code>), checks healthy local plugins, and runs non-bypassable physical safety guards (e.g., stripping <code class="inline-code">webrtc-video</code> while driving or when telemetry conflicts).
+                  Applies server-side <code class="inline-code">guestDevicePolicy</code> overlays on borrowed hosts (<code class="inline-code">ephemeral_guest</code>, stripping IoT &amp; <code class="inline-code">unclassified</code> custom protocols), checks healthy plugins, and runs non-bypassable physical safety guards (e.g., stripping <code class="inline-code">webrtc-video</code> while driving).
                 </p>
                 <div class="token-row">
                   <span class="token-chip">motion_state: driving</span>
@@ -457,19 +458,22 @@
                 <div class="constraint-card-head">
                   <h3 class="constraint-title">
                     <span class="pill-marker pill-marker-emerald" aria-hidden="true"></span>
-                    <span>HOW — Caller Protocols &amp; Hypermedia</span>
+                    <span>HOW — Open Extensible Protocols</span>
                   </h3>
                   <span class="algebra-val tag-emerald">supported_protocols</span>
                 </div>
                 <p class="constraint-desc">
-                  Intersects surviving capabilities with the caller’s declared transports and mints queryless, <code class="inline-code">aud</code>-pinned endpoints paired with RFC 8288 <code class="inline-code">Link</code> headers—zero client URI string concatenation.
+                  <code class="inline-code">supported_protocols</code> is an open namespace (<code class="inline-code">^[a-z0-9][a-z0-9._-]*$</code>) spanning standard profiles and reverse-DNS vendor extensions over any encrypted scheme (<code class="inline-code">https://</code>, <code class="inline-code">wss://</code>, <code class="inline-code">coaps://</code>, <code class="inline-code">mqtts://</code>)—with per-plugin <code class="inline-code">permitted_tools</code> partitioning.
                 </p>
                 <div class="token-row">
                   <span class="token-chip">mcp-2026-07-28</span>
                   <span class="token-chip">webrtc-video</span>
                   <span class="token-chip">webrtc-audio</span>
-                  <span class="token-chip">matrix-messaging</span>
+                  <span class="token-chip">mqtt-v5</span>
+                  <span class="token-chip">matter-1.4</span>
                   <span class="token-chip">coap-v1</span>
+                  <span class="token-chip">matrix-messaging</span>
+                  <span class="token-chip">com.vendor.*</span>
                 </div>
               </div>
             </div>
@@ -492,7 +496,7 @@
               <div class="pipeline-node">
                 <span class="pipeline-node-num">STAGE 03 · F_guest</span>
                 <strong>Guest Overlay</strong>
-                <span>Server-side category &amp; projection filter</span>
+                <span>Server-side category &amp; unclassified filter</span>
               </div>
               <div class="pipeline-node">
                 <span class="pipeline-node-num">STAGE 04 · F_safety</span>
@@ -502,7 +506,7 @@
               <div class="pipeline-node">
                 <span class="pipeline-node-num">STAGE 05 · F_caller</span>
                 <strong>Caller Protocols</strong>
-                <span>Grant scoped tokens or privacy fallback</span>
+                <span>Per-endpoint tokens or privacy fallback</span>
               </div>
             </div>
           </div>
@@ -517,9 +521,9 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow">Interactive Conformance Sandbox</div>
-          <h2 class="section-title" id="simulator-heading">Live SCOP Handshake Simulator</h2>
+          <h2 class="section-title" id="simulator-heading">Live SCOP v1.1 Handshake Simulator</h2>
           <p class="section-lead">
-            Toggle Caller Tier, Principal Mode, and Device Context to inspect how the Gatekeeper evaluates all five stages and computes the exact <code class="inline-code">POST /scop/access</code> (<code class="inline-code">gatekeeper_uri</code>) response, RFC 8288 <code class="inline-code">Link</code> headers, and anti-stalking redactions.
+            Toggle Caller Tier, Principal Mode, Device Context, and extensible <code class="inline-code">supported_protocols</code> (including <code class="inline-code">mqtt-v5</code>, <code class="inline-code">matter-1.4</code>, or your own custom protocol identifier) to inspect how the Gatekeeper computes per-endpoint grants, RFC 8288 <code class="inline-code">Link</code> headers, and anti-stalking redactions.
           </p>
         </div>
 
@@ -527,30 +531,36 @@
           <!-- Conformance Vector Quick Presets -->
           <div class="sim-presets" role="group" aria-label="Conformance scenario presets">
             <span class="sim-presets-label">Presets:</span>
-            <button type="button" class="preset-btn is-active" id="preset-driving-safety" data-tier="InnerCircle" data-mode="Available" data-context="vehicle_driving">
-              Driving Safety Interlock (VEC-01)
+            <button type="button" class="preset-btn is-active" id="preset-driving-safety" data-tier="InnerCircle" data-mode="Available" data-context="vehicle_driving" data-protocols="webrtc-video,webrtc-audio,mcp-2026-07-28">
+              Android Auto · Driving (VEC-01)
             </button>
-            <button type="button" class="preset-btn" id="preset-parked-unlock" data-tier="InnerCircle" data-mode="Available" data-context="vehicle_parked">
-              Parked Video Unlock
+            <button type="button" class="preset-btn" id="preset-parked-unlock" data-tier="InnerCircle" data-mode="Available" data-context="vehicle_parked" data-protocols="webrtc-video,webrtc-audio,mcp-2026-07-28">
+              Android Auto · Parked
             </button>
-            <button type="button" class="preset-btn" id="preset-work-hours" data-tier="Business" data-mode="FocusWork" data-context="home_hub">
+            <button type="button" class="preset-btn" id="preset-trusted-phone" data-tier="InnerCircle" data-mode="Available" data-context="trusted_smartphone" data-protocols="webrtc-video,webrtc-audio,mcp-2026-07-28,matrix-messaging">
+              Trusted Smartphone
+            </button>
+            <button type="button" class="preset-btn" id="preset-smart-home" data-tier="InnerCircle" data-mode="Available" data-context="home_hub" data-protocols="mcp-2026-07-28,mqtt-v5,matter-1.4,com.acme.energy-v1">
+              Smart Home Matter &amp; MQTT (VEC-10)
+            </button>
+            <button type="button" class="preset-btn" id="preset-work-hours" data-tier="Business" data-mode="FocusWork" data-context="home_hub" data-protocols="mcp-2026-07-28,webrtc-video">
               Scoped Recruiter MCP
             </button>
-            <button type="button" class="preset-btn" id="preset-guest-suppress" data-tier="InnerCircle" data-mode="Available" data-context="borrowed_phone">
-              Guest Phone Vault Suppression (VEC-05)
+            <button type="button" class="preset-btn" id="preset-guest-suppress" data-tier="InnerCircle" data-mode="Available" data-context="borrowed_phone" data-protocols="mcp-2026-07-28,sandboxed-intake-form">
+              Guest Vault Suppression (VEC-05)
             </button>
-            <button type="button" class="preset-btn" id="preset-guest-business" data-tier="Business" data-mode="Available" data-context="borrowed_phone">
-              Guest Roaming Messaging (VEC-07)
+            <button type="button" class="preset-btn" id="preset-guest-business" data-tier="Business" data-mode="Available" data-context="borrowed_phone" data-protocols="mqtt-v5,matter-1.4,com.acme.energy-v1,matrix-messaging">
+              Guest IoT Stripping (VEC-11)
             </button>
-            <button type="button" class="preset-btn" id="preset-unknown-redact" data-tier="Unknown" data-mode="FocusWork" data-context="vehicle_driving">
+            <button type="button" class="preset-btn" id="preset-unknown-redact" data-tier="Unknown" data-mode="FocusWork" data-context="vehicle_driving" data-protocols="mcp-2026-07-28,sandboxed-intake-form">
               Unknown Anti-Stalking (VEC-02)
             </button>
-            <button type="button" class="preset-btn" id="preset-emergency-deny" data-tier="Business" data-mode="EmergencyOnly" data-context="home_hub">
+            <button type="button" class="preset-btn" id="preset-emergency-deny" data-tier="Business" data-mode="EmergencyOnly" data-context="home_hub" data-protocols="mcp-2026-07-28,matrix-messaging">
               EmergencyOnly 403 (VEC-04)
             </button>
           </div>
 
-          <!-- 3 Interactive Dropdown Controls -->
+          <!-- Interactive Controls Grid (Row 1: Tier/Mode/Context · Row 2: supported_protocols/Custom Protocol) -->
           <div class="sim-controls">
             <div class="control-group">
               <label class="control-label" for="sim-caller-tier">
@@ -583,11 +593,43 @@
                 <span class="control-hint">Sensors &amp; Trust</span>
               </label>
               <select class="sim-select" id="sim-device-context">
-                <option value="vehicle_driving" selected>Vehicle (Driving)</option>
-                <option value="vehicle_parked">Vehicle (Parked)</option>
-                <option value="home_hub">Home Hub (Work Hours)</option>
-                <option value="borrowed_phone">Borrowed Guest Phone</option>
+                <option value="vehicle_driving" selected>Android Auto / Vehicle (Driving)</option>
+                <option value="vehicle_parked">Android Auto / Vehicle (Parked)</option>
+                <option value="trusted_smartphone">Smartphone (Trusted Device)</option>
+                <option value="home_hub">Smart Home Hub (Matter &amp; MQTT)</option>
+                <option value="borrowed_phone">Borrowed Guest Device</option>
               </select>
+            </div>
+
+            <div class="control-group control-group-span-2" aria-label="Extensible caller supported_protocols controls">
+              <div class="control-label">
+                <span>Caller <code class="inline-code">supported_protocols</code></span>
+                <span class="control-hint">Open namespace (SPEC §2.5) · click to toggle</span>
+              </div>
+              <div class="sim-protocols-box">
+                <div class="sim-protocols-chips" id="sim-protocol-chips" role="group" aria-label="Toggle caller supported protocols"></div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="sim-custom-proto-input">
+                <span>Custom Protocol</span>
+                <span class="control-hint">e.g. vendor / IoT</span>
+              </label>
+              <form class="custom-proto-form" id="sim-custom-proto-form" novalidate>
+                <input
+                  type="text"
+                  class="custom-proto-input"
+                  id="sim-custom-proto-input"
+                  placeholder="org.ros2.telemetry-v1"
+                  maxlength="64"
+                  aria-label="Add custom protocol identifier"
+                />
+                <button type="submit" class="custom-proto-btn" id="sim-custom-proto-add">
+                  + Add
+                </button>
+              </form>
+              <span class="custom-proto-feedback" id="sim-custom-proto-feedback" aria-live="polite"></span>
             </div>
           </div>
 
@@ -729,7 +771,7 @@ Link: &lt;https://gk.sergio.example/scop/keys&gt;; rel="https://w3id.org/scop/re
 Link: &lt;https://gk.sergio.example/scop/guest-device-auth&gt;; rel="https://w3id.org/scop/rel/guest-device-auth"
 
 {
-  "protocol_version": "1.0",
+  "protocol_version": "1.1",
   "principal_webid": "https://sergio.example/profile/card#me",
   "gatekeeper_uri": "https://gk.sergio.example/scop/access",
   "jwks_uri": "https://gk.sergio.example/scop/keys",
@@ -869,15 +911,443 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
     </section>
 
     <!-- ====================================================================
-         7. Real-World Use Cases (4-Card Grid)
+         7. Where Components Live: Reference Deployment Topologies (#topologies)
          ==================================================================== -->
-    <section class="section section-alt" id="use-cases" aria-labelledby="use-cases-heading">
+    <section class="section section-alt" id="topologies" aria-labelledby="topologies-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Physical Architecture &amp; Component Placement</div>
+          <h2 class="section-title" id="topologies-heading">Where Each Component Lives Across Real Deployments</h2>
+          <p class="section-lead">
+            First-time readers often ask whether a <strong>Solid Pod</strong> runs inside a car or where the <strong>Trusted Gatekeeper</strong> and <strong>Plugins</strong> sit during an <strong>Android Auto</strong> drive, a <strong>Matter/MQTT</strong> home session, or a <strong>borrowed kiosk</strong> login. Explore the four reference topologies below (SPEC §1.3).
+          </p>
+        </div>
+
+        <div class="wire-shell">
+          <div class="wire-tabs wire-tabs-4" role="tablist" aria-label="SCOP Reference Deployment Topologies">
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="topo-tab-auto"
+              aria-selected="true"
+              aria-controls="topo-panel-auto"
+              tabindex="0"
+            >
+              <span class="wire-tab-step">Topology 01 · Automotive</span>
+              <span class="wire-tab-title">Android Auto &amp; Native AAOS</span>
+            </button>
+
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="topo-tab-home"
+              aria-selected="false"
+              aria-controls="topo-panel-home"
+              tabindex="-1"
+            >
+              <span class="wire-tab-step">Topology 02 · Smart Home</span>
+              <span class="wire-tab-title">Matter 1.4 &amp; MQTT v5 Hub</span>
+            </button>
+
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="topo-tab-cloud"
+              aria-selected="false"
+              aria-controls="topo-panel-cloud"
+              tabindex="-1"
+            >
+              <span class="wire-tab-step">Topology 03 · Multi-Device</span>
+              <span class="wire-tab-title">Cloud Agent &amp; Social Bridges</span>
+            </button>
+
+            <button
+              class="wire-tab"
+              type="button"
+              role="tab"
+              id="topo-tab-guest"
+              aria-selected="false"
+              aria-controls="topo-panel-guest"
+              tabindex="-1"
+            >
+              <span class="wire-tab-step">Topology 04 · Roaming</span>
+              <span class="wire-tab-title">Borrowed Guest Hardware</span>
+            </button>
+          </div>
+
+          <!-- Topology Panel 1: Automotive (Android Auto vs. Native AAOS) -->
+          <div class="wire-panel" id="topo-panel-auto" role="tabpanel" aria-labelledby="topo-tab-auto">
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                Your <strong>Solid Pod never runs inside the car</strong>—it stays on your remote Pod server or Home NAS. When your smartphone connects to <strong>Android Auto</strong>, the car dashboard is purely a USB/Wi-Fi projection peripheral holding <strong>zero Pod credentials and zero DPoP keys</strong>, while your paired smartphone (or paired Front-Door Gatekeeper) runs the safety interlocks and plugins.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="topo-sim-auto" data-sim-preset="preset-driving-safety">
+                <span>Simulate Android Auto →</span>
+              </button>
+            </div>
+
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>01 · W3C Solid Pod</span>
+                  <span class="algebra-val tag-cyan">Remote Pod / Home NAS</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Serves public WebID RDF (<code class="inline-code">scop:gatekeeper</code>).</li>
+                    <li>Stores <code class="inline-code">/profile/gatekeeper.json</code> tiers &amp; modes under Solid ACP/WAC.</li>
+                    <li>Cached via <code class="inline-code">ETag</code> (<code class="inline-code">maxOfflinePolicyStalenessSeconds</code>) to survive highway dead-zones.</li>
+                  </ul>
+                  <div class="topo-boundary">Passive storage only · Never installed in the vehicle</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>02 · Trusted Gatekeeper</span>
+                  <span class="algebra-val tag-emerald">Paired Phone / VPS</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Verifies caller <code class="inline-code">solid:oidcIssuer</code> + RFC 9449 DPoP proof.</li>
+                    <li>Executes the 5-stage intersection against live vehicle motion state.</li>
+                    <li>Bumps <code class="inline-code">policy_epoch</code> within <code class="inline-code">&lt;1s</code> on <code class="inline-code">parked → driving</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Holds Gatekeeper signing key in hardware keystore</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>03 · Required Plugins &amp; Sensors</span>
+                  <span class="algebra-val tag-amber">On Paired Smartphone</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li><strong>Motion Sensor Plugin:</strong> Android <code class="inline-code">CarHardwareManager</code> speed &amp; gear feed.</li>
+                    <li><strong>Media Plugin:</strong> <code class="inline-code">webrtc-audio</code> / <code class="inline-code">webrtc-video</code> WHIP/WHEP engine.</li>
+                    <li><strong>Assistant Plugin:</strong> Voice-safe <code class="inline-code">mcp-2026-07-28</code> tools.</li>
+                  </ul>
+                  <div class="topo-boundary">Strips m=video RTP tracks before projection while driving</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>04 · Android Auto Head-Unit</span>
+                  <span class="algebra-val tag-cyan">USB / Wi-Fi Tether</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Projects hands-free cabin audio &amp; steering-wheel microphone I/O.</li>
+                    <li>Supplies CAN/speed telemetry to the paired smartphone.</li>
+                    <li>Video surface remains locked out whenever <code class="inline-code">motion_state != "parked"</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Zero Solid Pod tokens · Zero policy files · Zero DPoP keys</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline-bar" aria-label="Automotive connectivity and OS variants">
+              <div class="pipeline-bar-label">Automotive Connectivity &amp; OS Variants (SPEC §1.3)</div>
+              <div class="topo-notes-grid">
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">PATTERN A1 · TUNNEL</span>
+                  <strong>Phone Gatekeeper via Outbound Tunnel</strong>
+                  <span>The paired phone runs the full Gatekeeper behind an outbound QUIC/WireGuard personal relay (<code class="inline-code">gk.sergio.example</code>), traversing 5G CGNAT without exposing inbound carrier ports.</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">PATTERN A2 · SPLIT</span>
+                  <strong>Front-Door + Phone Worker (&gt;5s Guard)</strong>
+                  <span>An always-on Cloud/Home Gatekeeper receives <code class="inline-code">&lt;=5s</code> signed motion heartbeats from the Android Auto phone. Any cellular tunnel drop <code class="inline-code">&gt;5s</code> evaluates fail-closed as <code class="inline-code">motion_state: "unknown"</code>.</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">NATIVE CAR OS</span>
+                  <strong>Owned AAOS vs. Unpaired Rental Screen</strong>
+                  <span>Owned <em>Android Automotive OS</em> cars enroll as <code class="inline-code">owner</code> nodes reading VHAL gear/speed directly. Unpaired <em>rental cars</em> run as Topology 04 (<code class="inline-code">ephemeral_guest</code>) with RAM-only keys.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topology Panel 2: Smart Home (Matter 1.4 & MQTT v5 Hub) -->
+          <div class="wire-panel" id="topo-panel-home" role="tabpanel" aria-labelledby="topo-tab-home" hidden>
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                Extensible <code class="inline-code">supported_protocols</code> let authorized family apps and energy agents negotiate <code class="inline-code">mqtt-v5</code> (<code class="inline-code">mqtts://</code>), <code class="inline-code">matter-1.4</code>, <code class="inline-code">coap-v1</code>, or vendor profiles like <code class="inline-code">com.acme.energy-v1</code> directly with a LAN Home Hub—without cloud IoT brokers or exposing Matter fabric Operational Certificate (NOC) keys.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="topo-sim-home" data-sim-preset="preset-smart-home">
+                <span>Simulate Matter &amp; MQTT →</span>
+              </button>
+            </div>
+
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>01 · W3C Solid Pod</span>
+                  <span class="algebra-val tag-cyan">Home NAS / Remote Pod</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Declares <code class="inline-code">mqtt-v5</code>, <code class="inline-code">matter-1.4</code>, <code class="inline-code">coap-v1</code>, and custom vendor channels in <code class="inline-code">allowedChannels</code>.</li>
+                    <li>Defines fine-grained topic &amp; cluster capabilities in <code class="inline-code">allowedTools</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Owner-only ACP write protection</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>02 · Home Hub Gatekeeper</span>
+                  <span class="algebra-val tag-emerald">LAN Server / Border Router</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Partitions <code class="inline-code">permitted_tools</code> strictly per plugin so MQTT brokers never see MCP tools.</li>
+                    <li>Suppresses all physical IoT actuation automatically during <code class="inline-code">EmergencyOnly</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Enforces plugin-manifest Stage 3 categories</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>03 · Matter &amp; MQTT Plugins</span>
+                  <span class="algebra-val tag-amber">Co-Located on Hub</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li><strong>Matter 1.4 Plugin:</strong> Gatekeeper-mediated CASE Controller translating <code class="inline-code">matter.thermostat.*</code> calls.</li>
+                    <li><strong>MQTT v5 Plugin:</strong> TLS 1.3 <code class="inline-code">mqtts://</code> broker enforcing <code class="inline-code">SCOP-DPOP-1</code> Enhanced Auth.</li>
+                    <li><strong>CoAP Plugin:</strong> DTLS 1.3 / OSCORE endpoint with explicit <code class="inline-code">authz_info_uri</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Retains Matter fabric NOC private keys inside Hub</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>04 · Appliances &amp; Sensors</span>
+                  <span class="algebra-val tag-cyan">Thread / Wi-Fi Fabric</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Thermostats, door locks, and solar inverters speak native Matter CASE or local MQTTS to the Hub.</li>
+                    <li>External callers never join the raw Thread mesh or receive commissioning passcodes.</li>
+                  </ul>
+                  <div class="topo-boundary">Zero WAN inbound ports on constrained sensors</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline-bar" aria-label="Smart home wire interoperability rules">
+              <div class="pipeline-bar-label">Smart Home Wire Interoperability Rules (VEC-10)</div>
+              <div class="topo-notes-grid topo-notes-grid-2">
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">MQTT v5 · SCOP-DPOP-1</span>
+                  <strong>In-Band Enhanced Auth &amp; 0x87 Recovery</strong>
+                  <span>Clients authenticate via <code class="inline-code">CONNECT</code>/<code class="inline-code">AUTH</code> presenting <code class="inline-code">SCOPSessionJWT</code> + <code class="inline-code">typ: "scop-pop+jwt"</code> bound to <code class="inline-code">EXPORTER-SCOP-MQTT-1</code>, recovering from <code class="inline-code">DISCONNECT (0x87)</code> via <code class="inline-code">scop-renegotiate-uri</code>.</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">COAPS:// &amp; EXTENSIONS</span>
+                  <strong>Universal coaps:// Hypermedia &amp; Vendor Profiles</strong>
+                  <span>Every <code class="inline-code">coaps://</code> endpoint returns an explicit queryless <code class="inline-code">authz_info_uri</code> (zero <code class="inline-code">/authz-info</code> guessing), while reverse-DNS profiles (<code class="inline-code">com.acme.*</code>) work without schema forks.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topology Panel 3: Cloud Agent, Multi-Device WebID & Unlinkable Socials -->
+          <div class="wire-panel" id="topo-panel-cloud" role="tabpanel" aria-labelledby="topo-tab-cloud" hidden>
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                How does <strong>one human WebID</strong> span your Cloud AI assistant, your Home Hub, and your Android Auto phone simultaneously? Point <code class="inline-code">scop:gatekeeper</code> to an always-on <strong>Front-Door Gatekeeper</strong> that runs stateless MCP/social containers locally and delegates <code class="inline-code">aud</code>-pinned <code class="inline-code">endpoints[].uri</code> targets to active edge devices.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="topo-sim-cloud" data-sim-preset="preset-work-hours">
+                <span>Simulate Scoped MCP →</span>
+              </button>
+            </div>
+
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>01 · W3C Solid Pod</span>
+                  <span class="algebra-val tag-cyan">https://sergio.example</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Stores <code class="inline-code">/profile/gatekeeper.json</code> with IANA <code class="inline-code">Europe/Lisbon</code> <code class="inline-code">schedulingWindow</code>.</li>
+                    <li>Stores per-network <code class="inline-code">/profile/projections/&lt;plugin&gt;.json</code> persona files.</li>
+                  </ul>
+                  <div class="topo-boundary">Never hands Pod-wide tokens to social plugins</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>02 · Always-On Gatekeeper</span>
+                  <span class="algebra-val tag-emerald">gk.sergio.example</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>24/7 HTTPS endpoint for external recruiter agents &amp; federated peers.</li>
+                    <li>Injects only the single validated <code class="inline-code">SCOPSocialPersonaProjection</code> into each social adapter.</li>
+                    <li>Delegates <code class="inline-code">aud</code>-bound URIs to paired Car &amp; Home Hub workers when online.</li>
+                  </ul>
+                  <div class="topo-boundary">Omits device_context telemetry for Business &amp; Unknown</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>03 · MCP &amp; Social Bridges</span>
+                  <span class="algebra-val tag-amber">Sandboxed VPS Workers</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li><strong>MCP Scheduler:</strong> Filters <code class="inline-code">tools/list</code> to <code class="inline-code">read_free_busy</code> &amp; <code class="inline-code">propose_meeting</code>.</li>
+                    <li><strong>Social Adapters:</strong> <code class="inline-code">activitypub-bridge</code> &amp; <code class="inline-code">matrix-messaging</code> with persona-isolated CDN avatars.</li>
+                    <li><strong>Fallback:</strong> Rate-limited <code class="inline-code">sandboxed-intake-form</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Elevates inbound DMs only on signature + WebID back-link</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>04 · AI Agents &amp; Fediverse</span>
+                  <span class="algebra-val tag-cyan">Remote Callers</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Authenticate with their own WebID + Solid-OIDC DPoP proof (or federation HTTP signature).</li>
+                    <li>Unauthenticated bots receive <code class="inline-code">restricted_fallback</code> with zero presence leakage.</li>
+                  </ul>
+                  <div class="topo-boundary">Zero correlation across pseudonymous personas</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline-bar" aria-label="Multi-device WebID coordination models">
+              <div class="pipeline-bar-label">Multi-Device WebID Coordination Models (SPEC §2.0.4)</div>
+              <div class="topo-notes-grid topo-notes-grid-2">
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">MODEL A · DELEGATION</span>
+                  <strong>One Human WebID Delegating aud-Pinned Endpoints</strong>
+                  <span><code class="inline-code">endpoints[].uri</code> can target delegated hosts (<code class="inline-code">car.sergio.example</code>, <code class="inline-code">mqtts://home.sergio.example:8883</code>) because workers receive only <code class="inline-code">SCOPSessionJWT</code> pinned to <code class="inline-code">aud === endpoints[i].uri</code>.</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">MODEL B · ENTITY WEBID</span>
+                  <strong>Dedicated Per-Device / Entity WebIDs</strong>
+                  <span>Autonomous fleet vehicles, shared family hubs, or industrial M2M nodes can publish dedicated entity WebIDs (<code class="inline-code">https://home.sergio.example/profile/card#hub</code>) pointing to their own Gatekeeper.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topology Panel 4: Borrowed Guest Hardware (Zero-Trace Roaming) -->
+          <div class="wire-panel" id="topo-panel-guest" role="tabpanel" aria-labelledby="topo-tab-guest" hidden>
+            <div class="wire-panel-intro">
+              <p class="wire-panel-desc">
+                When signing into untrusted hardware, <strong>neither the Solid Pod nor the Trusted Gatekeeper moves to the borrowed machine</strong>. The borrowed screen holds only a non-exportable RAM keypair while your remote Gatekeeper strips <code class="inline-code">InnerCircle</code> vaults, MCP tools, and IoT/custom plugins server-side before a single byte leaves your server.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="topo-sim-guest" data-sim-preset="preset-guest-business">
+                <span>Simulate Guest Roaming →</span>
+              </button>
+            </div>
+
+            <div class="wire-columns">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>01 · Remote Solid Pod</span>
+                  <span class="algebra-val tag-cyan">Untouched Remote Server</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Defines <code class="inline-code">guestDevicePolicy</code> (<code class="inline-code">suppressedTiers: ["InnerCircle"]</code>, <code class="inline-code">maxSessionTtlSeconds: 900</code>).</li>
+                    <li>Never contacted with Pod read/write credentials by the borrowed machine.</li>
+                  </ul>
+                  <div class="topo-boundary">Zero Pod tokens ever issued to guest hardware</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>02 · Remote Gatekeeper</span>
+                  <span class="algebra-val tag-emerald">Cloud / Home Hub</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>Enforces <code class="inline-code">guestDevicePolicy</code> <strong>server-side</strong>.</li>
+                    <li>Strips <code class="inline-code">InnerCircle</code> vaults, <code class="inline-code">mcp-*</code>, <code class="inline-code">mqtt-*</code>/<code class="inline-code">matter-*</code>, and <code class="inline-code">unclassified</code> vendor extensions.</li>
+                    <li>Mints path-bound <code class="inline-code">guest_session_uri</code> (<code class="inline-code">&lt;=120s</code> rolling TTL).</li>
+                  </ul>
+                  <div class="topo-boundary">Emits Cache-Control: no-store, max-age=0</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>03 · Owner Phone &amp; Bridges</span>
+                  <span class="algebra-val tag-amber">Passkey + Containers</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li><strong>Primary Passkey Phone:</strong> Approves RFC 8628 + <code class="inline-code">dpop_jkt</code> via BLE proximity or 6-digit SAS.</li>
+                    <li><strong>Approved Bridges:</strong> Only allowlisted <code class="inline-code">matrix-messaging</code> / <code class="inline-code">activitypub-bridge</code> stream projections.</li>
+                  </ul>
+                  <div class="topo-boundary">Phone holds one-tap remote DELETE kill-switch</div>
+                </div>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span>04 · Borrowed Guest Client</span>
+                  <span class="algebra-val tag-rose">Untrusted Screen</span>
+                </div>
+                <div class="topo-card-body">
+                  <ul class="topo-list">
+                    <li>User enters only their WebID; client generates RAM-only <code class="inline-code">ephemeral_dpop_jwk</code>.</li>
+                    <li>Zeroizes volatile keys &amp; buffers on sign-out, lock, TTL ceiling, or <code class="inline-code">Clear-Site-Data</code>.</li>
+                  </ul>
+                  <div class="topo-boundary">Zero Gatekeeper code · Zero disk persistence · Zero vaults</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pipeline-bar" aria-label="Borrowed guest security guarantees">
+              <div class="pipeline-bar-label">Borrowed Guest Security Guarantees (VEC-11)</div>
+              <div class="topo-notes-grid topo-notes-grid-2">
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">STAGE 3 · FAIL-CLOSED</span>
+                  <strong>Unclassified &amp; IoT Stripping</strong>
+                  <span>Protocol categories are enforced by the Gatekeeper’s verified plugin manifest—so custom extensions (<code class="inline-code">com.acme.*</code>) resolve fail-closed to <code class="inline-code">unclassified</code> and never leak onto borrowed screens.</span>
+                </div>
+                <div class="pipeline-node">
+                  <span class="pipeline-node-num">REVOCATION · DELETE</span>
+                  <strong>Local &amp; Remote Teardown</strong>
+                  <span>If a kiosk freezes or a rental car is returned without signing out, tapping revoke on the Principal’s phone calls <code class="inline-code">DELETE &lt;guest_session_uri&gt;</code>, revoking <code class="inline-code">cnf.jkt</code> and bumping <code class="inline-code">policy_epoch</code>.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Real-World Use Cases (4-Card Grid Linked to Topologies)
+         ==================================================================== -->
+    <section class="section" id="use-cases" aria-labelledby="use-cases-heading">
       <div class="container">
         <div class="section-header">
           <div class="eyebrow">Practical Deployments</div>
           <h2 class="section-title" id="use-cases-heading">Real-World Use Cases</h2>
           <p class="section-lead">
-            One protocol scales cleanly across automotive head-units, personal AI scheduling agents, federated social networks, and untrusted borrowed hardware.
+            One extensible protocol scales cleanly across Android Auto head-units, Matter &amp; MQTT smart homes, personal AI scheduling agents, federated social networks, and untrusted borrowed hardware.
           </p>
         </div>
 
@@ -892,16 +1362,15 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
                   <circle cx="16.5" cy="17.5" r="1.5"></circle>
                 </svg>
               </div>
-              <span class="algebra-val tag-amber">Automotive Safety</span>
+              <span class="algebra-val tag-amber">Android Auto &amp; AAOS</span>
             </div>
             <h3 class="feature-title">Safe In-Car Communications</h3>
             <p class="feature-body">
-              While driving, fail-closed sensor fusion suppresses <code class="inline-code">webrtc-video</code> even for <code class="inline-code">InnerCircle</code> family members, granting hands-free <code class="inline-code">webrtc-audio</code> instead. Shifting into park bumps <code class="inline-code">policy_epoch</code> to unlock video + audio; shifting back into drive terminates active video RTP tracks within 1 second.
+              While driving, fail-closed sensor fusion suppresses <code class="inline-code">webrtc-video</code> even for <code class="inline-code">InnerCircle</code> family members, granting hands-free <code class="inline-code">webrtc-audio</code> via the paired smartphone while the car head-unit holds zero Pod keys. Shifting into park bumps <code class="inline-code">policy_epoch</code> to unlock video; shifting into drive cuts video RTP tracks in &lt;1 second.
             </p>
             <div class="feature-meta">
-              <span>WHIP/WHEP (RFC 9725)</span>
-              <span>·</span>
-              <span>&lt;1s Epoch Downgrade</span>
+              <span>WHIP/WHEP · &lt;1s Cutout</span>
+              <button type="button" class="feature-topo-link" id="usecase-link-auto" data-select-topology="auto">Inspect Topology →</button>
             </div>
           </article>
 
@@ -916,16 +1385,15 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
               </div>
-              <span class="algebra-val tag-cyan">Agentic MCP</span>
+              <span class="algebra-val tag-cyan">MCP · Matter · MQTT</span>
             </div>
-            <h3 class="feature-title">Scoped AI Agent Scheduling</h3>
+            <h3 class="feature-title">Scoped AI Agents &amp; Smart Home IoT</h3>
             <p class="feature-body">
-              Trusted friends’ agents (<code class="inline-code">InnerCircle</code>) receive <code class="inline-code">book_slot</code> to confirm meetings directly. Recruiters’ bots (<code class="inline-code">Business</code>) only see masked free/busy blocks and propose slots inside your IANA <code class="inline-code">schedulingWindow</code>. Unauthenticated bots land in a <code class="inline-code">sandboxed-intake-form</code> with zero schedule leakage.
+              <code class="inline-code">InnerCircle</code> callers receive <code class="inline-code">book_slot</code> on <code class="inline-code">mcp-2026-07-28</code> plus partitioned <code class="inline-code">mqtt-v5</code> (<code class="inline-code">mqtts://</code>) and <code class="inline-code">matter-1.4</code> CASE Controller capabilities without exposing Matter NOC keys. <code class="inline-code">Business</code> bots see only masked free/busy blocks in your IANA <code class="inline-code">schedulingWindow</code>.
             </p>
             <div class="feature-meta">
-              <span>mcp-2026-07-28</span>
-              <span>·</span>
-              <span>IANA Timezone Windows</span>
+              <span>Per-Plugin permitted_tools</span>
+              <button type="button" class="feature-topo-link" id="usecase-link-home" data-select-topology="home">Inspect Topology →</button>
             </div>
           </article>
 
@@ -943,14 +1411,13 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
               </div>
               <span class="algebra-val tag-emerald">Unlinkable Personas</span>
             </div>
-            <h3 class="feature-title">One Pod, Many Socials</h3>
+            <h3 class="feature-title">One Pod, Many Socials &amp; Devices</h3>
             <p class="feature-body">
-              Persona projection files (<code class="inline-code">/profile/projections/&lt;plugin&gt;.json</code>) inject only explicit handles, persona-isolated CDN avatars, bios, and <code class="inline-code">outboundPermissions</code> into social bridges—never raw Pod credentials—while elevating inbound DMs only after verifying protocol signatures and bidirectional <code class="inline-code">scop:linkedSocialActor</code> links.
+              Persona projection files (<code class="inline-code">/profile/projections/&lt;plugin&gt;.json</code>) inject only explicit handles, persona-isolated CDN avatars, bios, and <code class="inline-code">outboundPermissions</code> into social bridges—never raw Pod credentials—while one Front-Door Gatekeeper delegates <code class="inline-code">aud</code>-pinned endpoints across your devices.
             </p>
             <div class="feature-meta">
               <span>Zero Pod Token Exposure</span>
-              <span>·</span>
-              <span>Verified Inbound Routing</span>
+              <button type="button" class="feature-topo-link" id="usecase-link-cloud" data-select-topology="cloud">Inspect Topology →</button>
             </div>
           </article>
 
@@ -967,12 +1434,11 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
             </div>
             <h3 class="feature-title">Zero-Trace Borrowed Device Roaming</h3>
             <p class="feature-body">
-              Enter only your WebID on a friend’s phone or rental car, approve via Passkey with physical proximity or 6-digit SAS verification (RFC 8628 + <code class="inline-code">dpop_jkt</code>), operate strictly from volatile RAM-only keys while <code class="inline-code">guestDevicePolicy</code> strips <code class="inline-code">InnerCircle</code> vaults server-side, and wipe everything on TTL expiry or <code class="inline-code">DELETE &lt;guest_session_uri&gt;</code>.
+              Enter only your WebID on a friend’s tablet, kiosk, or rental car, approve via Passkey BLE proximity or 6-digit SAS (RFC 8628 + <code class="inline-code">dpop_jkt</code>), operate strictly from volatile RAM keys while your remote Gatekeeper strips <code class="inline-code">InnerCircle</code> vaults &amp; IoT extensions server-side, and wipe everything via <code class="inline-code">DELETE &lt;guest_session_uri&gt;</code>.
             </p>
             <div class="feature-meta">
-              <span>RAM-Only Ephemeral JWK</span>
-              <span>·</span>
-              <span>Remote Kill-Switch</span>
+              <span>RAM-Only JWK · Kill-Switch</span>
+              <button type="button" class="feature-topo-link" id="usecase-link-guest" data-select-topology="guest">Inspect Topology →</button>
             </div>
           </article>
         </div>
@@ -980,9 +1446,9 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
     </section>
 
     <!-- ====================================================================
-         8. Security, Privacy & Crypto-Agility (4-Item Grid)
+         9. Security, Privacy & Crypto-Agility (4-Item Grid)
          ==================================================================== -->
-    <section class="section" id="security" aria-labelledby="security-heading">
+    <section class="section section-alt" id="security" aria-labelledby="security-heading">
       <div class="container">
         <div class="section-header">
           <div class="eyebrow">Cryptographic &amp; Safety Invariants</div>
@@ -1002,16 +1468,16 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
                   <path d="m9 12 2 2 4-4"></path>
                 </svg>
               </div>
-              <span class="algebra-val tag-cyan">Solid-OIDC + RFC 9449</span>
+              <span class="algebra-val tag-cyan">Solid-OIDC + DPoP / PoP</span>
             </div>
-            <h3 class="feature-title">Cryptographic Caller Binding</h3>
+            <h3 class="feature-title">End-to-End Sender Binding</h3>
             <p class="feature-body">
-              Gatekeepers verify <code class="inline-code">&lt;webid&gt; solid:oidcIssuer &lt;iss&gt;</code> and enforce RFC 9449 DPoP across both Step 2 and Step 3: checking <code class="inline-code">typ</code> separation (<code class="inline-code">dpop+jwt</code> and <code class="inline-code">scop-session+jwt</code>), <code class="inline-code">cnf.jkt</code> key thumbprints, exact <code class="inline-code">htm</code>/<code class="inline-code">htu</code>/<code class="inline-code">ath</code> binding, <code class="inline-code">|now - iat| &lt;= 60s</code> skew, <code class="inline-code">3xx</code> redirect prohibition, and an atomic single-use <code class="inline-code">(jkt, jti)</code> replay cache.
+              Gatekeepers verify <code class="inline-code">&lt;webid&gt; solid:oidcIssuer &lt;iss&gt;</code> and enforce asymmetric proof-of-possession across HTTP (<code class="inline-code">dpop+jwt</code>), CoAPS (ACE-OAuth <code class="inline-code">authz_info_uri</code>), and MQTT v5 (<code class="inline-code">SCOP-DPOP-1</code> <code class="inline-code">scop-pop+jwt</code>): checking <code class="inline-code">cnf.jkt</code>, exact <code class="inline-code">aud</code> URI, <code class="inline-code">3xx</code> redirect prohibition, and an atomic single-use <code class="inline-code">(jkt, jti)</code> replay cache.
             </p>
             <div class="feature-meta">
-              <span>Zero Plain Bearer Fallback</span>
+              <span>Zero Cleartext / Bearer</span>
               <span>·</span>
-              <span>Link Header Parity</span>
+              <span>Per-Plugin Scoping</span>
             </div>
           </article>
 
@@ -1029,7 +1495,7 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
             </div>
             <h3 class="feature-title">Physical Safety Precedence</h3>
             <p class="feature-body">
-              Live hardware and motion guards execute <em>after</em> tier and mode resolution, ensuring physical safety deterministically overrides every trust tier—including <code class="inline-code">InnerCircle</code>. Stale or conflicting vehicle telemetry evaluates fail-closed (<code class="inline-code">motion_state: "unknown"</code>), and motion transitions immediately advance <code class="inline-code">policy_epoch</code> (<code class="inline-code">409 epoch_revoked</code>).
+              Live hardware and motion guards execute <em>after</em> tier and mode resolution, overriding every trust tier—including <code class="inline-code">InnerCircle</code>. Stale (<code class="inline-code">&gt;5s</code>) or conflicting vehicle/phone telemetry evaluates fail-closed (<code class="inline-code">motion_state: "unknown"</code>), and transitions advance <code class="inline-code">policy_epoch</code> (<code class="inline-code">409</code> / MQTT <code class="inline-code">0x87</code> <code class="inline-code">epoch_revoked</code>).
             </p>
             <div class="feature-meta">
               <span>Sensors Override Trust Tiers</span>
@@ -1051,7 +1517,7 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
             </div>
             <h3 class="feature-title">Prompt-Injection &amp; Stalking Isolation</h3>
             <p class="feature-body">
-              Peer-supplied strings (<code class="inline-code">intent</code>, <code class="inline-code">constraints</code>, tool descriptions) reject control and Unicode Bidi-override characters (<code class="inline-code">U+202A..U+202E</code>, <code class="inline-code">U+2066..U+2069</code>), never influence tier or ACP resolution, and are isolated from privileged LLM system prompts. Responses for <code class="inline-code">Unknown</code> callers redact <code class="inline-code">active_mode</code>, <code class="inline-code">device_context</code>, and lifecycle URIs.
+              Peer and capability strings (<code class="inline-code">intent</code>, <code class="inline-code">constraints</code>, <code class="inline-code">allowedTools</code>, <code class="inline-code">permitted_tools</code>) reject control and Unicode Bidi-override characters (<code class="inline-code">U+202A..U+202E</code>, <code class="inline-code">U+2066..U+2069</code>), never influence tier evaluation, and remain isolated from LLM system prompts. <code class="inline-code">Unknown</code> responses redact telemetry and lifecycle URIs.
             </p>
             <div class="feature-meta">
               <span>400 on Bidi/Control Chars</span>
@@ -1073,7 +1539,7 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
             </div>
             <h3 class="feature-title">Library-Agnostic Crypto-Agility</h3>
             <p class="feature-body">
-              SCOP never hardcodes a fixed curve, runtime, or cryptographic vendor. Endpoints negotiate asymmetric algorithms via registered IANA JOSE and COSE identifiers (<code class="inline-code">supported_algs</code>, <code class="inline-code">WWW-Authenticate: DPoP algs=...</code>) for seamless classical, hybrid, and NIST post-quantum adoption (e.g., ML-DSA, SLH-DSA), alongside <code class="inline-code">&gt;= 256</code>-bit digests and mandatory TLS 1.3+ / DTLS 1.3+ (with hybrid PQ key exchange recommended).
+              SCOP never hardcodes a fixed curve, runtime, or cryptographic vendor. Endpoints negotiate asymmetric algorithms via registered IANA JOSE and COSE identifiers (<code class="inline-code">supported_algs</code>, <code class="inline-code">WWW-Authenticate: DPoP algs=...</code>) for seamless classical, hybrid, and NIST post-quantum adoption (e.g., ML-DSA, SLH-DSA), alongside <code class="inline-code">&gt;= 256</code>-bit digests and mandatory TLS 1.3+ / DTLS 1.3+.
             </p>
             <div class="feature-meta">
               <span>Post-Quantum Ready</span>
@@ -1086,16 +1552,16 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
     </section>
 
     <!-- ====================================================================
-         9. Normative Specification Artifacts & Call to Action
+         10. Normative Specification Artifacts & Call to Action
          ==================================================================== -->
-    <section class="section section-alt" id="spec" aria-labelledby="spec-heading">
+    <section class="section" id="spec" aria-labelledby="spec-heading">
       <div class="container">
         <div class="spec-cta-box">
           <div>
             <div class="eyebrow">Open Standards &amp; Conformance</div>
-            <h2 class="section-title" id="spec-heading">Implement, Review &amp; Shape SCOP v1.0</h2>
+            <h2 class="section-title" id="spec-heading">Implement, Review &amp; Shape SCOP v1.1</h2>
             <p class="section-lead" style="margin-bottom: 24px;">
-              SCOP v1.0 is an open Standard published under the royalty-free <strong>Open Web Foundation Final Specification Agreement 1.0 (OWFa 1.0)</strong>, with JSON Schemas and conformance test vectors dual-licensed under <strong>Apache-2.0</strong>. Whether you build AI agents, Solid Pod tooling, automotive gateways, or federated bridges, inspect the normative artifacts and contribute.
+              SCOP v1.1 is an open Standard published under the royalty-free <strong>Open Web Foundation Final Specification Agreement 1.0 (OWFa 1.0)</strong>, with JSON Schemas and conformance test vectors dual-licensed under <strong>Apache-2.0</strong>. Whether you build AI agents, Solid Pod tooling, Android Auto / Matter / MQTT gateways, or federated bridges, inspect the normative artifacts and contribute.
             </p>
             <div class="hero-ctas" style="margin-bottom: 0;">
               <a
@@ -1129,7 +1595,7 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
                 rel="noopener noreferrer"
               >
                 <span>SPEC.md</span>
-                <span class="spec-resource-desc">Normative wire &amp; security spec →</span>
+                <span class="spec-resource-desc">Normative v1.1 wire &amp; topology spec →</span>
               </a>
             </li>
             <li>
@@ -1165,7 +1631,7 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
                 rel="noopener noreferrer"
               >
                 <span>vectors/*.json</span>
-                <span class="spec-resource-desc">Automated conformance vectors →</span>
+                <span class="spec-resource-desc">11 automated conformance vectors →</span>
               </a>
             </li>
             <li>
@@ -1176,7 +1642,7 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>docs/adr/0001–0007</span>
+                <span>docs/adr/0001–0008</span>
                 <span class="spec-resource-desc">Architecture Decision Records →</span>
               </a>
             </li>
@@ -1195,10 +1661,10 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
         <div class="brand-link" style="pointer-events: none;">
           <img src="./assets/favicon.svg" alt="" width="24" height="24" />
           <span class="brand-wordmark">SCOP</span>
-          <span class="mono" style="font-size:0.78rem;color:var(--accent-cyan);">Standard · v1.0</span>
+          <span class="mono" style="font-size:0.78rem;color:var(--accent-cyan);">Standard · v1.1</span>
         </div>
         <p class="footer-note">
-          <strong>SCOP v1.0</strong> (<em>Sovereign Capability &amp; Session Handshake Protocol</em>) is an open Standard. Specification &amp; ADRs licensed under OWFa 1.0; JSON Schemas &amp; Conformance Vectors licensed under OWFa 1.0 / Apache-2.0. Zero trackers, zero central registries.
+          <strong>SCOP v1.1</strong> (<em>Sovereign Capability &amp; Session Handshake Protocol</em>) is an open Standard. Specification &amp; ADRs licensed under OWFa 1.0; JSON Schemas &amp; Conformance Vectors licensed under OWFa 1.0 / Apache-2.0. Zero trackers, zero central registries.
         </p>
       </div>
 
@@ -1219,6 +1685,6 @@ DPoP: &lt;DPOP_PROOF_JWT: htm="POST", htu="https://gk.sergio.example/mcp"&gt;
     </div>
   </footer>
 
-  <script src="./js/app.js" defer></script>
+  <script src="./js/app.js?v=1.1.1" defer></script>
 </body>
 </html>
