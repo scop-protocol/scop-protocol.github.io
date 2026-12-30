@@ -1,6 +1,6 @@
 # SCOP Protocol Showcase (`scop-protocol.github.io`)
 
-Official zero-backend, zero-tracker static showcase website for **SCOP (Sovereign Capability & Session Handshake Protocol)** — an open, decentralized Draft Standard (`v1.0`) specified in [`scop-protocol/scop-spec`](https://github.com/scop-protocol/scop-spec).
+Official zero-backend, zero-tracker static showcase website for **SCOP (Sovereign Capability & Session Handshake Protocol)** — an open, decentralized Standard (`v1.0`) specified in [`scop-protocol/scop-spec`](https://github.com/scop-protocol/scop-spec).
 
 ## Highlights
 

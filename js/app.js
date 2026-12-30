@@ -476,26 +476,42 @@
     }
 
     // Fallback to Unknown / sandboxed-intake-form
-    const intakeAllowed = POLICY.tiers.Unknown.allowedChannels.includes("sandboxed-intake-form") &&
+    const intakeAllowed =
+      POLICY.tiers.Unknown.allowedChannels.includes("sandboxed-intake-form") &&
+      (!isGuest || POLICY.guestDevicePolicy.permittedCategories.includes("intake")) &&
       host.installed_plugins.includes("sandboxed-intake-form");
 
     if (intakeAllowed) {
       const responseBody = {
         status: "restricted_fallback",
-        matched_tier: effectiveTier,
-        endpoints: [
-          {
-            protocol: "sandboxed-intake-form",
-            uri: "https://gk.sergio.example/intake/public"
-          }
-        ]
+        matched_tier: effectiveTier
       };
+
+      if (effectiveTier !== "Unknown") {
+        responseBody.active_mode = currentMode;
+        if (effectiveTier === "InnerCircle" || isGuest) {
+          responseBody.device_context = { ...dc };
+        }
+        if (isGuest) {
+          responseBody.guest_session_uri = GUEST_SESSION_URI;
+        }
+      }
+
+      responseBody.endpoints = [
+        {
+          protocol: "sandboxed-intake-form",
+          uri: "https://gk.sergio.example/intake/public"
+        }
+      ];
 
       const headers = [
         "HTTP/2 200 OK",
         "Content-Type: application/json",
         ...(isGuest ? ["Cache-Control: no-store, max-age=0"] : []),
-        `Link: <${CONTEXT_URI}>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"`
+        `Link: <${CONTEXT_URI}>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"`,
+        ...(isGuest && effectiveTier !== "Unknown"
+          ? [`Link: <${GUEST_SESSION_URI}>; rel="https://w3id.org/scop/rel/guest-session"`]
+          : [])
       ];
 
       stages.push({
