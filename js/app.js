@@ -134,6 +134,23 @@
         "sandboxed-intake-form"
       ]
     },
+    trusted_smartphone: {
+      label: "Smartphone (Trusted Device)",
+      policy_epoch: 27,
+      device_context: {
+        device_type: "mobile",
+        motion_state: "stationary",
+        device_trust: "owner"
+      },
+      installed_plugins: [
+        "webrtc-video",
+        "webrtc-audio",
+        "mcp-2026-07-28",
+        "matrix-messaging",
+        "activitypub-bridge",
+        "sandboxed-intake-form"
+      ]
+    },
     home_hub: {
       label: "Smart Home Hub (Matter & MQTT)",
       policy_epoch: 18,
@@ -675,9 +692,11 @@
         summary = "Physical safety precedence: webrtc-video was suppressed because the vehicle is driving, even for an InnerCircle caller. Hands-free audio and MCP remain available.";
       } else if (isGuest) {
         summary = "Guest roaming policy: MCP, MQTT/Matter transports, and unclassified vendor extensions were stripped server-side; only approved matrix-messaging was granted with rolling 120s TTL and DELETE guest_session_uri.";
+      } else if (contextKey === "trusted_smartphone" && effectiveTier === "InnerCircle") {
+        summary = "Trusted owner smartphone: full owner hardware trust (device_type: mobile, device_trust: owner) grants video, audio, and partitioned MCP tools—contrasting with driving motion locks and borrowed guest vault suppression.";
       } else if (hasExtendedIoT && contextKey === "home_hub") {
         summary = "Extensible Smart Home grant: negotiated encrypted mqtts:// (SCOP-DPOP-1), Gatekeeper-mediated matter-1.4 CASE bridge, and vendor profiles—partitioning permitted_tools strictly per plugin.";
-      } else if (effectiveTier === "Business" && contextKey === "home_hub") {
+      } else if (effectiveTier === "Business" && (contextKey === "home_hub" || contextKey === "trusted_smartphone")) {
         summary = "Scoped Business grant: device_context telemetry is omitted for privacy (ADR-0004), book_slot is excluded from permitted_tools, and proposals obey the Europe/Lisbon window.";
       }
 
@@ -1135,8 +1154,8 @@
     }
 
     // 3. Accessible WAI-ARIA Tabs for Wire Protocol Walkthrough & Deployment Topologies
-    bindAriaTablist('.wire-tab[role="tab"]', '.wire-panel[role="tabpanel"]');
-    const activateTopologyTab = bindAriaTablist('.topo-tab[role="tab"]', '.topo-panel[role="tabpanel"]');
+    bindAriaTablist('#wire-protocol .wire-tab[role="tab"]', '#wire-protocol .wire-panel[role="tabpanel"]');
+    const activateTopologyTab = bindAriaTablist('#topologies .wire-tab[role="tab"]', '#topologies .wire-panel[role="tabpanel"]');
 
     // 4. Cross-links from Use Cases -> Topologies & Topologies -> Simulator Presets
     document.querySelectorAll("[data-select-topology]").forEach((btn) => {

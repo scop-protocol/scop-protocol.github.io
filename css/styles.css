@@ -1194,6 +1194,10 @@ code.inline-code {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.wire-tabs-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .wire-tab {
   appearance: none;
   background: transparent;
@@ -1470,39 +1474,27 @@ code.inline-code {
 }
 
 /* ==========================================================================
-   5b. Simulator Extensible supported_protocols Strip & Custom Input
+   5b. Simulator Extensible supported_protocols & Custom Protocol Controls
+   (Aligned directly inside .sim-controls 3-column grid)
    ========================================================================== */
-.sim-protocols-bar {
-  padding: 18px 24px;
-  background: rgba(11, 15, 25, 0.72);
-  border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.control-group-span-2 {
+  grid-column: span 2;
 }
 
-.sim-protocols-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.sim-protocols-label {
+.sim-protocols-box {
+  padding: 9px 12px;
+  min-height: 43px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-input);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-secondary);
 }
 
 .sim-protocols-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .proto-toggle-chip {
@@ -1510,11 +1502,11 @@ code.inline-code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 5px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-input);
-  color: var(--text-muted);
+  background: var(--bg-card);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   cursor: pointer;
@@ -1522,7 +1514,7 @@ code.inline-code {
 }
 
 .proto-toggle-chip:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-cyan);
   color: var(--text-primary);
 }
 
@@ -1537,29 +1529,23 @@ code.inline-code {
   line-height: 1;
 }
 
-.custom-proto-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
 .custom-proto-form {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: stretch;
   gap: 8px;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
 .custom-proto-input {
-  padding: 6px 11px;
-  min-width: 230px;
-  border-radius: 5px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-input);
+  background-color: var(--bg-input);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.84rem;
   transition: border-color var(--transition-fast);
 }
 
@@ -1573,15 +1559,17 @@ code.inline-code {
 }
 
 .custom-proto-btn {
-  padding: 6px 12px;
-  border-radius: 5px;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-cyan);
   background: var(--accent-cyan-soft);
   color: var(--accent-cyan);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: all var(--transition-fast);
 }
 
@@ -1592,8 +1580,13 @@ code.inline-code {
 
 .custom-proto-feedback {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+  line-height: 1.4;
   color: var(--text-muted);
+}
+
+.custom-proto-feedback:empty {
+  display: none;
 }
 
 .custom-proto-feedback.is-error {
@@ -1605,217 +1598,44 @@ code.inline-code {
 }
 
 /* ==========================================================================
-   6b. Reference Deployment Topologies Explorer (#topologies)
+   6b. Reference Deployment Topologies (#topologies)
+   Shares .wire-shell, .wire-tabs, .wire-panel, .code-card, & .pipeline-bar
    ========================================================================== */
-.topology-shell {
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.topo-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--bg-obsidian-elevated);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.topo-tab {
-  appearance: none;
-  background: transparent;
-  border: none;
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 2px solid transparent;
+.topo-card-body {
   padding: 16px 18px;
-  text-align: left;
-  cursor: pointer;
-  color: var(--text-secondary);
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.topo-tab:last-child {
-  border-right: none;
-}
-
-.topo-tab:hover {
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--text-primary);
-}
-
-.topo-tab[aria-selected="true"] {
-  background: var(--bg-card);
-  border-bottom-color: var(--accent-cyan);
-  color: var(--text-primary);
-}
-
-.topo-tab-kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--accent-cyan);
-  margin-bottom: 4px;
-}
-
-.topo-tab-title {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 0.94rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.topo-panel {
-  padding: 28px;
-}
-
-.topo-panel[hidden] {
-  display: none;
-}
-
-.topo-panel-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.topo-panel-lead {
-  max-width: 780px;
-}
-
-.topo-panel-title {
-  margin: 0 0 8px;
-  font-size: 1.24rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.015em;
-}
-
-.topo-panel-desc {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.62;
-  color: var(--text-secondary);
-}
-
-.topo-panel-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.topo-zones-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.topo-zone {
-  background: var(--bg-obsidian-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex: 1;
 }
 
-.topo-zone-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.topo-zone-step {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--text-muted);
-}
-
-.topo-zone-role {
+.topo-list {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.3;
-}
-
-.topo-zone-host {
-  font-family: var(--font-mono);
-  font-size: 0.77rem;
-  padding: 6px 9px;
-  border-radius: 5px;
-  background: var(--bg-code);
-  border: 1px solid var(--border-subtle);
-  color: var(--accent-cyan);
-}
-
-.topo-zone-list {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 0.85rem;
-  line-height: 1.55;
+  padding-left: 17px;
+  font-size: 0.88rem;
+  line-height: 1.58;
   color: var(--text-secondary);
   display: grid;
   gap: 6px;
 }
 
-.topo-zone-boundary {
+.topo-boundary {
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.73rem;
-  line-height: 1.48;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
-.topo-variants-grid {
+.topo-notes-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
+  gap: 12px;
 }
 
-.topo-variants-grid-2 {
+.topo-notes-grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.topo-variant-item {
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-code);
-  border: 1px solid var(--border-subtle);
-}
-
-.topo-variant-item strong {
-  display: block;
-  font-size: 0.87rem;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.topo-variant-item p {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.54;
-  color: var(--text-secondary);
 }
 
 .feature-topo-link {
@@ -1842,9 +1662,9 @@ code.inline-code {
 .comparison-grid > *,
 .intersection-layout > *,
 .sim-workspace > *,
+.sim-controls > *,
 .wire-columns > *,
-.topo-zones-grid > *,
-.topo-variants-grid > *,
+.topo-notes-grid > *,
 .cards-grid-4 > *,
 .spec-cta-box > *,
 .code-card,
@@ -1871,13 +1691,16 @@ code.inline-code {
   }
 
   .pipeline-steps,
-  .topo-zones-grid,
-  .topo-tabs {
+  .wire-tabs-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .topo-variants-grid {
+  .topo-notes-grid {
     grid-template-columns: 1fr;
+  }
+
+  .control-group-span-2 {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1917,22 +1740,23 @@ code.inline-code {
   .comparison-grid,
   .sim-controls,
   .wire-tabs,
+  .wire-tabs-4,
   .wire-columns,
-  .topo-tabs,
-  .topo-zones-grid,
-  .topo-variants-grid-2,
+  .topo-notes-grid-2,
   .cards-grid-4 {
     grid-template-columns: 1fr;
   }
 
-  .wire-tab,
-  .topo-tab {
+  .control-group-span-2 {
+    grid-column: auto;
+  }
+
+  .wire-tab {
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .wire-tab[aria-selected="true"],
-  .topo-tab[aria-selected="true"] {
+  .wire-tab[aria-selected="true"] {
     border-left: 3px solid var(--accent-cyan);
     border-bottom-color: var(--border-subtle);
   }
@@ -1948,8 +1772,7 @@ code.inline-code {
   .intersection-showcase,
   .compare-card,
   .spec-cta-box,
-  .wire-panel,
-  .topo-panel {
+  .wire-panel {
     padding: 20px;
   }
 
@@ -1963,8 +1786,7 @@ code.inline-code {
     grid-template-columns: 1fr;
   }
 
-  .constraint-card-head,
-  .topo-zone-head {
+  .constraint-card-head {
     flex-wrap: wrap;
   }
 
@@ -1972,13 +1794,15 @@ code.inline-code {
     display: none;
   }
 
-  .hero-ctas .btn,
-  .custom-proto-input,
-  .custom-proto-btn {
+  .hero-ctas .btn {
     width: 100%;
   }
 
   .custom-proto-form {
+    flex-direction: column;
+  }
+
+  .custom-proto-btn {
     width: 100%;
   }
 
@@ -1987,10 +1811,8 @@ code.inline-code {
   }
 
   .wire-panel,
-  .topo-panel,
   .sim-trace-pane,
   .sim-controls,
-  .sim-protocols-bar,
   .sim-presets {
     padding: 16px;
   }
