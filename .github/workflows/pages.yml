@@ -23,6 +23,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Checkout scop-spec (schemas source of truth)
+        uses: actions/checkout@v7
+        with:
+          repository: scop-protocol/scop-spec
+          path: _scop_spec
+          fetch-depth: 0
+
       - name: Validate static bundle, JS syntax, and zero-tracker invariant
         run: |
           set -euo pipefail
@@ -44,6 +51,16 @@ jobs:
           mkdir -p _site
           cp index.html .nojekyll _site/
           cp -r assets css js _site/
+          mkdir -p _site/v1/schemas
+          cp _scop_spec/schemas/*.json _site/v1/schemas/
+          test -s _site/v1/schemas/scop-context.json
+          for tag in $(git -C _scop_spec tag -l 'v1.*.*'); do
+            mkdir -p "_site/${tag}"
+            git -C _scop_spec archive "${tag}" schemas | tar -x -C "_site/${tag}"
+            test -s "_site/${tag}/schemas/scop-context.json"
+          done
+          for j in _site/v1/schemas/*.json; do python3 -m json.tool "$j" > /dev/null; done
+          rm -rf _scop_spec
           test ! -e _site/README.md
           test ! -e _site/.github
 
@@ -121,11 +138,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Checkout scop-spec (schemas source of truth)
+        uses: actions/checkout@v7
+        with:
+          repository: scop-protocol/scop-spec
+          path: _scop_spec
+          fetch-depth: 0
+
       - name: Stage static site bundle
         run: |
+          set -euo pipefail
           mkdir -p _site
           cp index.html .nojekyll _site/
           cp -r assets css js _site/
+          mkdir -p _site/v1/schemas
+          cp _scop_spec/schemas/*.json _site/v1/schemas/
+          test -s _site/v1/schemas/scop-context.json
+          for tag in $(git -C _scop_spec tag -l 'v1.*.*'); do
+            mkdir -p "_site/${tag}"
+            git -C _scop_spec archive "${tag}" schemas | tar -x -C "_site/${tag}"
+            test -s "_site/${tag}/schemas/scop-context.json"
+          done
+          rm -rf _scop_spec
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v6
